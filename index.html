@@ -424,7 +424,17 @@ body.bopen{overflow:hidden}
 #how .steps div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--panel)}
 #how .steps b{display:block;font:600 12px var(--mono);letter-spacing:.18em;color:var(--accent);margin-bottom:6px;text-transform:uppercase}
 #how .steps span{font-size:15px;color:var(--soft)}
-#how .vplay{position:absolute;right:16px;bottom:16px;z-index:2;background:rgba(0,0,0,.6);border:1px solid rgba(255,255,255,.2);color:#fff;border-radius:30px;padding:8px 14px;font:600 13px var(--body);cursor:pointer;display:flex;gap:8px;align-items:center}
+#how video{cursor:pointer}
+#how .vbar{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:12px;padding:30px 16px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));opacity:1;transition:opacity .25s}
+@media(hover:hover){#how .vwrap.playing:not(:hover):not(:focus-within) .vbar{opacity:0}}
+#how .vbtn{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.55);color:#fff;display:grid;place-items:center;cursor:pointer;padding:0}
+#how .vbtn svg{width:16px;height:16px;fill:currentColor}
+#how .vbtn:hover{background:var(--accent);border-color:var(--accent)}
+#how .vseek{flex:1;-webkit-appearance:none;appearance:none;height:5px;border-radius:5px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--p,0%),rgba(255,255,255,.28) var(--p,0%));outline-offset:6px}
+#how .vseek::-webkit-slider-thumb{-webkit-appearance:none;width:15px;height:15px;border-radius:50%;background:#fff;border:0;box-shadow:0 0 0 3px rgba(251,64,1,.45)}
+#how .vseek::-moz-range-thumb{width:15px;height:15px;border-radius:50%;background:#fff;border:0}
+#how .vtime{flex:none;font:600 12.5px var(--mono);color:#fff;letter-spacing:.04em;min-width:86px;text-align:right}
+@media(max-width:560px){#how .vtime{min-width:0;font-size:11px}#how .vbar{gap:9px;padding:22px 10px 9px}#how .vbtn{width:32px;height:32px}}
 @media(max-width:860px){#how .steps{grid-template-columns:1fr 1fr}}
 /* ---------- PLANS ---------- */
 .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
@@ -734,8 +744,8 @@ footer .fsoc svg{width:18px;height:18px}
       <p>Design your look in two minutes for a fast Studio Launch site — then see how far a Signature Custom build takes the same idea, on desktop and mobile.</p>
     </div>
     <div class="vwrap">
-      <video id="howVid" src="assets/workhorse-walkthrough.mp4" poster="assets/walkthrough-poster.jpg" muted loop playsinline preload="metadata" aria-label="Walkthrough: designing a site in the Workhorse studio and the finished build on desktop and mobile"></video>
-      <button class="vplay" id="howBtn" type="button">▶ Play</button>
+      <video id="howVid" src="assets/workhorse-walkthrough.mp4?v=2" poster="assets/walkthrough-poster.jpg" muted loop playsinline preload="metadata" aria-label="Walkthrough: designing a site in the Workhorse studio and the finished build on desktop and mobile"></video>
+      <div class="vbar"><button class="vbtn" id="howBtn" type="button" aria-label="Play video"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><input class="vseek" id="howSeek" type="range" min="0" max="1000" value="0" step="1" aria-label="Video position"><span class="vtime" id="howTime">0:00 / 1:16</span></div>
     </div>
     <div class="steps">
       <div><b>01 · Pick a style</b><span>Start from one of seven looks.</span></div>
@@ -1381,11 +1391,18 @@ document.querySelectorAll('.vx').forEach(v=>{
   if(location.hash==='#build')open();
 })();
 
-// walkthrough video: play only while on screen
-(function(){const v=document.getElementById('howVid'),b=document.getElementById('howBtn');if(!v)return;let user=false;
-  const set=()=>b.textContent=v.paused?'▶ Play':'❚❚ Pause';
-  b.onclick=()=>{user=true;v.paused?v.play():v.pause();set()};v.addEventListener('play',set);v.addEventListener('pause',set);
-  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!user||!v.paused)v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v);
+// walkthrough video: play only while on screen, with play bar
+(function(){const v=document.getElementById('howVid'),b=document.getElementById('howBtn'),sk=document.getElementById('howSeek'),tm=document.getElementById('howTime'),w=v&&v.closest('.vwrap');if(!v)return;let user=false,drag=false,wasPlaying=false;
+  const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+  const f=x=>{x=Math.max(0,Math.floor(x||0));return Math.floor(x/60)+':'+String(x%60).padStart(2,'0')};
+  const set=()=>{b.innerHTML=v.paused?PLAY:PAUSE;b.setAttribute('aria-label',v.paused?'Play video':'Pause video');w.classList.toggle('playing',!v.paused)};
+  const upd=()=>{const d=v.duration||76,p=v.currentTime/d;if(!drag){sk.value=Math.round(p*1000)}sk.style.setProperty('--p',(sk.value/10)+'%');tm.textContent=f(v.currentTime)+' / '+f(d)};
+  const toggle=()=>{user=true;v.paused?v.play():v.pause()};
+  b.onclick=toggle;v.addEventListener('click',toggle);v.addEventListener('play',set);v.addEventListener('pause',set);
+  v.addEventListener('timeupdate',upd);v.addEventListener('loadedmetadata',upd);
+  sk.addEventListener('input',()=>{if(!drag){drag=true;wasPlaying=!v.paused;v.pause()}const d=v.duration||76;v.currentTime=sk.value/1000*d;sk.style.setProperty('--p',(sk.value/10)+'%');tm.textContent=f(v.currentTime)+' / '+f(d)});
+  sk.addEventListener('change',()=>{drag=false;user=true;if(wasPlaying)v.play().catch(()=>{})});
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!user)v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v);
 })();
 
 // Signature toolkit demos
