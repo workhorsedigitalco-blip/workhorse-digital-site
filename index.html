@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<title>Workhorse Digital Co. — Websites built to stand out</title>
+<meta name="description" content="An independent digital studio building high-end, custom websites for growing businesses. Any style, no templates, launched in days.">
+<meta name="theme-color" content="#06080f">
+<meta property="og:title" content="Workhorse Digital Co.">
+<meta property="og:description" content="Custom websites that don't look like everyone else's. Any style — classic, sporty, high-tech, luxe.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#06080f; --bg2:#0a0e1a; --panel:#0e1424; --line:rgba(255,255,255,.10);
+  --ink:#f3f6ff; --soft:#aab6d4; --dim:#8c98b8;
+  --accent:#36e0c6; --accent2:#4d8cff; --hot:#ff5a3c;
+  --r:14px; --max:1180px;
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{width:100%;max-width:var(--max);margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--sans);font-weight:700;line-height:1.02;letter-spacing:-.02em}
+.kick{font-family:var(--mono);font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-family:var(--sans);font-weight:600;font-size:15px;padding:13px 22px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:transform .14s ease,background .18s,box-shadow .18s,border-color .18s;will-change:transform}
+.btn-primary{background:var(--accent);color:#04120f;box-shadow:0 0 0 rgba(54,224,198,0)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 34px rgba(54,224,198,.34)}
+.btn-primary:active{transform:translateY(0)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.03)}
+.btn-ghost:active{transform:translateY(0)}
+section{position:relative}
+main>section{scroll-margin-top:84px}
+
+/* ---------- NAV ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(6,8,15,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{display:flex;align-items:center;gap:11px;font-family:var(--sans);font-weight:700;letter-spacing:-.01em;font-size:18px}
+.logo .mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:#04120f;font-weight:800;font-size:17px;box-shadow:0 0 22px rgba(54,224,198,.4)}
+.logo .mark svg{width:17px;height:17px}
+nav.links{display:flex;gap:30px;align-items:center}
+nav.links a{font-size:14.5px;color:var(--soft);font-weight:500;position:relative;transition:color .18s}
+nav.links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--accent);transition:width .22s ease}
+nav.links a:hover{color:var(--ink)}nav.links a:hover::after{width:100%}
+.navcta{display:flex;align-items:center;gap:14px}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:8px;width:42px;height:42px;cursor:pointer;color:var(--ink)}
+.menu-btn svg{width:20px;height:20px}
+
+/* ---------- HERO ---------- */
+.hero{min-height:min(100vh,860px);display:flex;align-items:center;position:relative;overflow:hidden;padding:130px 0 90px}
+#net{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 72% 30%,rgba(77,140,255,.14),transparent 60%),radial-gradient(60% 50% at 20% 85%,rgba(54,224,198,.10),transparent 60%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border:1px solid var(--line);border-radius:30px;background:rgba(255,255,255,.03);margin-bottom:26px}
+.hero .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-size:clamp(38px,6.6vw,80px);max-width:16ch}
+.hero h1 .grad{background:linear-gradient(100deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{margin-top:24px;font-size:clamp(16px,2vw,20px);color:var(--soft);max-width:52ch;line-height:1.6}
+.hero .cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .stats{margin-top:56px;display:flex;gap:44px;flex-wrap:wrap}
+.hero .stats .s b{font-family:var(--sans);font-size:30px;font-weight:700;display:block;letter-spacing:-.02em}
+.hero .stats .s span{font-size:13px;color:var(--dim);font-family:var(--mono);letter-spacing:.04em}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.2em;display:flex;flex-direction:column;align-items:center;gap:8px}
+.scrollcue .bar{width:1px;height:34px;background:linear-gradient(var(--accent),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* enter animation */
+[data-enter]>*{opacity:0;transform:translateY(26px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+[data-enter]>*:nth-child(1){animation-delay:.05s}
+[data-enter]>*:nth-child(2){animation-delay:.14s}
+[data-enter]>*:nth-child(3){animation-delay:.23s}
+[data-enter]>*:nth-child(4){animation-delay:.32s}
+[data-enter]>*:nth-child(5){animation-delay:.41s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* ---------- SECTION SHELL ---------- */
+.band{padding:clamp(80px,10vw,130px) 0}
+.shead{max-width:60ch;margin-bottom:52px}
+.shead h2{font-size:clamp(28px,4vw,46px);margin-top:14px}
+.shead p{color:var(--soft);margin-top:16px;font-size:17px;line-height:1.6;max-width:50ch}
+
+/* ---------- STYLE SWITCHER ---------- */
+#styles{background:
+  linear-gradient(180deg,var(--bg),var(--bg2) 40%,var(--bg));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.sw-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.sw-tab{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:10px 16px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.02);color:var(--soft);cursor:pointer;transition:all .18s}
+.sw-tab:hover{color:var(--ink);border-color:rgba(255,255,255,.28);transform:translateY(-2px)}
+.sw-tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{border:1px solid var(--line);border-radius:18px;overflow:hidden;min-height:440px;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.demo{position:absolute;inset:0;display:grid;grid-template-columns:1.05fr .95fr;opacity:0;visibility:hidden;transition:opacity .5s ease;pointer-events:none}
+.demo[data-on]{opacity:1;visibility:visible;pointer-events:auto;position:relative}
+.demo .copy{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:16px}
+.demo .art{position:relative;overflow:hidden}
+.demo .brandrow{display:flex;align-items:center;gap:11px}
+.demo .bmark{width:34px;height:34px;display:grid;place-items:center;font-weight:800;font-size:16px}
+.demo .bname{font-weight:700;letter-spacing:.02em}
+.demo .eye{font-size:12px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+.demo h3{font-size:clamp(23px,3.4vw,44px);line-height:1.02;margin:4px 0}
+.demo .sub{font-size:15.5px;line-height:1.55;opacity:.82;max-width:34ch}
+.demo .dbtn{align-self:flex-start;margin-top:8px;padding:13px 24px;font-weight:600;font-size:14.5px;cursor:default;transition:transform .15s}
+.demo .dbtn:hover{transform:translateY(-2px)}
+.demo .meta{margin-top:auto;font-size:12px;opacity:.75;letter-spacing:.04em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.demo.classic .eye{color:#8a6a30}
+
+/* --- CLASSIC --- */
+.demo.classic{background:#f6f1e7;color:#23201a;font-family:Georgia,'Times New Roman',serif}
+.demo.classic h3{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.01em}
+.demo.classic .bmark{background:#23201a;color:#f6f1e7;border-radius:50%;font-family:Georgia,serif}
+.demo.classic .eye{color:#9a7b43}
+.demo.classic .dbtn{background:none;border:1px solid #23201a;color:#23201a;border-radius:0;text-transform:uppercase;letter-spacing:.14em;font-size:12px}
+.demo.classic .art{background:#eadfca;display:grid;place-items:center}
+.demo.classic .art .orn{width:min(66%,260px);aspect-ratio:1;border:1px solid #c6a86c;border-radius:50%;display:grid;place-items:center;position:relative}
+.demo.classic .art .orn::before{content:"";position:absolute;inset:14px;border:1px solid #c6a86c;border-radius:50%}
+.demo.classic .art .orn b{font-family:Georgia,serif;font-style:italic;font-size:40px;color:#9a7b43}
+
+/* --- SPORTY --- */
+.demo.sporty{background:#0d0d0f;color:#fff;font-family:'Arial Narrow',Arial,sans-serif}
+.demo.sporty h3{font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em;font-stretch:condensed}
+.demo.sporty .bname{font-weight:900;font-style:italic;text-transform:uppercase}
+.demo.sporty .bmark{background:#d4ff2e;color:#0d0d0f;transform:skewX(-10deg);font-style:italic}
+.demo.sporty .eye{color:#d4ff2e;font-weight:700}
+.demo.sporty h3 .hl{color:#d4ff2e}
+.demo.sporty .dbtn{background:#d4ff2e;color:#0d0d0f;border:none;border-radius:4px;text-transform:uppercase;font-style:italic;font-weight:900;letter-spacing:.04em;transform:skewX(-8deg)}
+.demo.sporty .art{background:
+  repeating-linear-gradient(115deg,#141417 0 26px,#0d0d0f 26px 52px)}
+.demo.sporty .art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 60% 40%,rgba(212,255,46,.22),transparent 55%)}
+.demo.sporty .art .big{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-style:italic;font-size:clamp(60px,12vw,140px);color:#d4ff2e;opacity:.9;transform:skewX(-9deg);letter-spacing:-.04em}
+
+/* --- HIGH-TECH --- */
+.demo.tech{background:#05070e;color:#dff6ff;font-family:var(--mono)}
+.demo.tech h3{font-family:var(--sans);font-weight:700}
+.demo.tech .bmark{background:linear-gradient(135deg,#19f0ff,#3b7bff);color:#05070e;border-radius:7px;box-shadow:0 0 20px rgba(25,240,255,.5)}
+.demo.tech .eye{color:#19f0ff}
+.demo.tech h3 .hl{color:#19f0ff;text-shadow:0 0 22px rgba(25,240,255,.6)}
+.demo.tech .sub{font-family:var(--mono);font-size:13.5px}
+.demo.tech .dbtn{background:rgba(25,240,255,.12);border:1px solid #19f0ff;color:#19f0ff;border-radius:6px;font-family:var(--mono);box-shadow:0 0 18px rgba(25,240,255,.25) inset}
+.demo.tech .art{background:#060a14;background-image:linear-gradient(rgba(25,240,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(25,240,255,.08) 1px,transparent 1px);background-size:30px 30px}
+.demo.tech .art::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(25,240,255,.18),transparent 60%)}
+.demo.tech .art .ring{position:absolute;top:50%;left:50%;width:58%;aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid rgba(25,240,255,.5);border-radius:50%;box-shadow:0 0 40px rgba(25,240,255,.3)}
+.demo.tech .art .ring::before,.demo.tech .art .ring::after{content:"";position:absolute;border:1px solid rgba(25,240,255,.28);border-radius:50%}
+.demo.tech .art .ring::before{inset:-40px}
+.demo.tech .art .ring::after{inset:40px;border-color:rgba(59,123,255,.5)}
+
+/* --- LUXE --- */
+.demo.luxe{background:#111010;color:#eee7dc;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:300}
+.demo.luxe .copy{gap:22px;padding:clamp(34px,5vw,64px)}
+.demo.luxe h3{font-weight:200;letter-spacing:.02em;font-size:clamp(26px,3vw,40px)}
+.demo.luxe .bname{font-weight:300;letter-spacing:.34em;text-transform:uppercase;font-size:14px}
+.demo.luxe .bmark{background:none;border:1px solid #bfa06a;color:#bfa06a;font-weight:300;border-radius:0}
+.demo.luxe .eye{color:#bfa06a;letter-spacing:.34em}
+.demo.luxe .sub{font-weight:300;opacity:.7;letter-spacing:.02em}
+.demo.luxe .dbtn{background:none;border:1px solid #bfa06a;color:#bfa06a;border-radius:0;text-transform:uppercase;letter-spacing:.24em;font-size:11px;font-weight:300;padding:15px 30px}
+.demo.luxe .art{background:#161414;display:grid;place-items:center}
+.demo.luxe .art .mono{width:1px;height:62%;background:linear-gradient(transparent,#bfa06a,transparent);position:relative}
+.demo.luxe .art .mono::after{content:"M";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:46px;font-weight:200;color:#bfa06a;letter-spacing:.1em;background:#161414;padding:14px}
+
+/* --- INDUSTRIAL --- */
+.demo.industrial{background:#1c1b18;color:#ece7df;font-family:'Arial Black',Arial,sans-serif}
+.demo.industrial h3{text-transform:uppercase;font-weight:900;letter-spacing:-.01em;line-height:.96}
+.demo.industrial .bname{text-transform:uppercase;font-weight:900;letter-spacing:.02em}
+.demo.industrial .bmark{background:#f5a623;color:#1c1b18;border-radius:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.demo.industrial .eye{color:#f5a623;font-family:var(--mono);font-weight:700}
+.demo.industrial h3 .hl{color:#f5a623}
+.demo.industrial .dbtn{background:#f5a623;color:#1c1b18;border:none;border-radius:0;text-transform:uppercase;font-weight:900;letter-spacing:.03em;border-bottom:4px solid #b4760d}
+.demo.industrial .art{background:#161512;background-image:repeating-linear-gradient(45deg,rgba(245,166,35,.12) 0 10px,transparent 10px 24px)}
+.demo.industrial .art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.3) 0 2px,transparent 2px 7px);opacity:.4}
+.demo.industrial .art .num{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(70px,13vw,150px);font-weight:900;color:#f5a623;opacity:.85}
+
+/* --- ONLINE STORE --- */
+.demo.shop{background:#f7f7f5;color:#141414;font-family:'Inter',system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;display:flex;flex-direction:column}
+.demo.shop .ship{background:#141414;color:#fff;text-align:center;font-size:11.5px;letter-spacing:.08em;padding:7px 10px}
+.demo.shop .ship b{color:#ffcf5c}
+.demo.shop .sbar{display:flex;align-items:center;gap:16px;padding:14px 22px;background:#fff;border-bottom:1px solid #e7e5e0}
+.demo.shop .slogo{font-weight:800;font-size:19px;letter-spacing:-.03em;display:flex;align-items:center;gap:8px}
+.demo.shop .slogo i{width:22px;height:22px;border-radius:6px;background:#1f6f4a;display:inline-block}
+.demo.shop .ssearch{flex:1;display:flex;align-items:center;gap:8px;background:#f1f0ec;border-radius:30px;padding:8px 14px;font-size:13px;color:#8a877f;max-width:380px}
+.demo.shop .ssearch svg,.demo.shop .sicons svg{width:16px;height:16px}
+.demo.shop .sicons{margin-left:auto;display:flex;gap:16px;align-items:center;font-size:13px;font-weight:600}
+.demo.shop .cart{position:relative;display:flex}
+.demo.shop .cart em{position:absolute;top:-7px;right:-9px;background:#1f6f4a;color:#fff;font-style:normal;font-size:10px;font-weight:700;width:16px;height:16px;border-radius:50%;display:grid;place-items:center}
+.demo.shop .sbody{display:grid;grid-template-columns:.8fr 1.2fr;flex:1}
+.demo.shop .copy{gap:12px}
+.demo.shop .eye{color:#1f6f4a;font-weight:700;letter-spacing:.16em;opacity:1}
+.demo.shop h3{font-weight:800;letter-spacing:-.035em}
+.demo.shop h3 .hl{color:#1f6f4a}
+.demo.shop .sub{color:#56534c;opacity:1}
+.demo.shop .chips{display:flex;gap:7px;flex-wrap:wrap}
+.demo.shop .chips button{font:600 12px/1 inherit;font-family:inherit;padding:7px 11px;border-radius:30px;border:1px solid #dcd9d2;background:#fff;color:#141414;cursor:pointer;transition:background .15s,color .15s,border-color .15s,transform .15s}
+.demo.shop .chips button:hover{border-color:#141414;transform:translateY(-1px)}
+.demo.shop .chips button.on{background:#141414;color:#fff;border-color:#141414}
+.demo.shop .pc[hidden]{display:none}
+.demo.shop .pc.in{animation:pcin .35s ease both}
+@keyframes pcin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.demo.shop .dbtn{background:#1f6f4a;color:#fff;border:none;border-radius:30px;font-weight:700}
+.demo.shop .meta{color:#7c7970;opacity:1}
+.demo.shop .grid{padding:20px 22px 22px 0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;align-content:center}
+.demo.shop .pc{background:#fff;border:1px solid #e7e5e0;border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:5px;transition:transform .18s,box-shadow .18s}
+.demo.shop .pc:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.08)}
+.demo.shop .ph{aspect-ratio:4/3;border-radius:8px;display:grid;place-items:center;position:relative}
+.demo.shop .ph svg{width:44%;height:auto}
+.demo.shop .ph .tag{position:absolute;top:7px;left:7px;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#e5484d;color:#fff;padding:3px 7px;border-radius:20px}
+.demo.shop .ph .tag.n{background:#141414}
+.demo.shop .pn{font-size:12.5px;font-weight:600;line-height:1.25}
+.demo.shop .stars{font-size:10.5px;color:#f0a500;letter-spacing:1px}
+.demo.shop .stars small{color:#8a877f;letter-spacing:0;margin-left:3px}
+.demo.shop .prow{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.demo.shop .pr{font-weight:800;font-size:14px}
+.demo.shop .pr s{font-weight:600;color:#7c7970;font-size:13px;margin-left:6px;text-decoration-thickness:1.5px}
+.demo.shop .add{width:28px;height:28px;border-radius:50%;background:#141414;color:#fff;display:grid;place-items:center;font-size:17px;font-weight:600;line-height:1}
+
+/* --- PLAYFUL --- */
+.demo.playful{background:#fff4e6;color:#2b2140;font-family:'Trebuchet MS','Segoe UI',sans-serif}
+.demo.playful h3{font-weight:800;letter-spacing:-.01em}
+.demo.playful .bmark{background:#ff5d8f;color:#fff;border-radius:50% 50% 50% 8px}
+.demo.playful .eye{color:#ff5d8f;font-weight:700}
+.demo.playful h3 .hl{color:#7c5cff}
+.demo.playful .sub{color:#5a4f72}
+.demo.playful .dbtn{background:#7c5cff;color:#fff;border:none;border-radius:40px;font-weight:700}
+.demo.playful .art{background:radial-gradient(circle at 30% 30%,#ffd166,transparent 45%),radial-gradient(circle at 75% 70%,#ff5d8f,transparent 45%),#7c5cff}
+.demo.playful .art .blob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:120px;height:120px;background:#fff;border-radius:42% 58% 63% 37%/42% 44% 56% 58%;display:grid;place-items:center;font-size:44px;animation:wob 5s ease-in-out infinite}
+@keyframes wob{50%{border-radius:58% 42% 37% 63%/56% 58% 42% 44%}}
+
+/* ---------- SERVICES ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .16s ease,border-color .18s,background .18s}
+.card:hover{transform:translateY(-4px);border-color:rgba(54,224,198,.4)}
+.card .ic{width:46px;height:46px;border-radius:11px;background:rgba(54,224,198,.1);border:1px solid rgba(54,224,198,.3);display:grid;place-items:center;color:var(--accent);margin-bottom:18px}
+.card .ic svg{width:23px;height:23px}
+.card h3{font-size:20px;margin-bottom:9px}
+.card p{color:var(--soft);font-size:15px;line-height:1.55}
+
+/* ---------- WORK ---------- */
+.work{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+.wcard{position:relative;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);transition:transform .18s ease,border-color .18s}
+.wcard:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.26)}
+.wcard .thumb{aspect-ratio:16/10;position:relative;overflow:hidden}
+.wcard .binfo{padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.wcard .binfo h3{font-size:18px}
+.wcard .binfo p{color:var(--dim);font-size:13px;font-family:var(--mono);margin-top:3px}
+.wcard .tag{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:30px;border:1px solid var(--line);color:var(--soft)}
+.wcard .live{color:var(--accent);border-color:rgba(54,224,198,.4)}
+.arrowlink{display:inline-flex;align-items:center;gap:7px;color:var(--accent);font-family:var(--sans);font-weight:600;font-size:14px}
+.arrowlink svg{width:16px;height:16px;transition:transform .18s}
+.wcard:hover .arrowlink svg{transform:translate(4px,-4px)}
+/* browser mock */
+.mock{position:absolute;inset:0;display:flex;flex-direction:column}
+.mock .bar{height:30px;background:rgba(0,0,0,.35);display:flex;align-items:center;gap:6px;padding:0 12px;flex:none}
+.mock .bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.25)}
+.mock .bar .url{margin-left:10px;font-family:var(--mono);font-size:10.5px;color:rgba(255,255,255,.55);background:rgba(255,255,255,.07);padding:3px 10px;border-radius:20px}
+.mock .screen{flex:1;position:relative;overflow:hidden}
+.mock-vl .screen{background:#0e2036}
+/* live Viamax hero, rendered at desktop size and scaled into the card */
+.vx{position:absolute;top:0;left:0;width:1040px;transform-origin:0 0;background:linear-gradient(135deg,#1c416a 0%,#0e2036 58%,#14233b 100%);color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:40px 52px;font:17px/1.6 Barlow,system-ui,sans-serif}
+.vx video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.vx .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,24,40,.66) 0%,rgba(11,24,40,.74) 55%,rgba(11,24,40,.86) 100%),radial-gradient(130% 95% at 72% 8%,rgba(194,59,44,.12),transparent 52%)}
+.vx .in{position:relative;z-index:2}
+.vx .top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.vx h4{font:800 60px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.vx .lede{font-size:19px;margin-top:16px;color:#fff}
+.vx .brand{display:block;width:300px;height:auto;margin-bottom:18px;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 6px rgba(255,255,255,.35))}
+.vx .phone{font:800 38px/1 "Barlow Condensed",sans-serif;white-space:nowrap;margin-bottom:12px;display:block}
+.vx .phone small{display:block;font:600 15px/1.4 Barlow,sans-serif;color:#cfe0ee;margin-bottom:6px}
+.vx .ctas{display:flex;gap:12px}
+.vx .b{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:4px;font:700 19px/1 "Barlow Condensed",sans-serif;border:2px solid transparent;white-space:nowrap}
+.vx .b.w{background:#c23b2c}
+.vx .b.o{border-color:#fff}
+.vx .hours{font-size:15px;margin-top:14px}
+.mock-soon .screen{background:repeating-linear-gradient(45deg,rgba(255,255,255,.03) 0 12px,transparent 12px 24px),var(--bg2);display:grid;place-items:center}
+.mock-soon .screen span{font-family:var(--mono);font-size:12px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+
+/* ---------- CTA ---------- */
+#contact{text-align:center;background:radial-gradient(60% 100% at 50% 0%,rgba(77,140,255,.12),transparent 60%)}
+#contact h2{font-size:clamp(32px,5.4vw,64px);max-width:16ch;margin:14px auto 0}
+#contact p{color:var(--soft);font-size:18px;margin:20px auto 0;max-width:46ch}
+#contact .cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+/* ---------- FOOTER ---------- */
+footer{border-top:1px solid var(--line);padding:40px 0;color:var(--dim)}
+footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:14px}
+footer .fsoc{display:flex;gap:12px}
+footer .fsoc a{width:38px;height:38px;border-radius:9px;border:1px solid var(--line);display:grid;place-items:center;color:var(--soft);transition:all .18s}
+footer .fsoc a:hover{color:var(--ink);border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+footer .fsoc svg{width:18px;height:18px}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:860px){
+  .hero{min-height:0;padding:112px 0 64px;align-items:flex-start}
+  nav.links,.navcta .btn{display:none}
+  .menu-btn{display:grid;place-items:center}
+  .grid3{grid-template-columns:1fr}
+  .work{grid-template-columns:1fr}
+  .demo{grid-template-columns:1fr}
+  .demo .art{min-height:180px;order:-1}
+  .demo.shop .sbody{grid-template-columns:1fr}
+  .demo.shop .grid{padding:4px 16px 18px;order:2}
+  .demo.shop .ssearch{display:none}
+  .demo.shop .sbar{padding:12px 16px}
+  .hero .stats{gap:28px}
+}
+@media(max-width:560px){
+  .hero{min-height:0;padding:104px 0 56px;align-items:flex-start}
+  .hero h1{font-size:clamp(32px,9vw,46px)}
+  .hero p.lead{margin-top:16px;font-size:15px}
+  .hero .stats{margin-top:26px;gap:22px}
+  .hero .stats .s b{font-size:24px}
+  .scrollcue{display:none}
+  .hero .cta .btn,#contact .cta .btn{width:100%;justify-content:center}
+  .sw-tab{flex:1;text-align:center;min-width:30%}
+}
+/* mobile menu */
+.mobnav{position:fixed;inset:0;z-index:60;background:rgba(6,8,15,.97);backdrop-filter:blur(10px);display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mobnav.open{display:flex}
+.mobnav a{font-family:var(--sans);font-size:26px;font-weight:600}
+.mobnav .close{position:absolute;top:22px;right:22px;background:none;border:1px solid var(--line);border-radius:8px;width:44px;height:44px;color:var(--ink);cursor:pointer}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  [data-enter]>*{opacity:1!important;transform:none!important}
+  #net{display:none}
+}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Workhorse Digital Co. home">
+      <span class="mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17l5-10 4 6 3-4 6 8z"/></svg></span>
+      Workhorse<span style="color:var(--accent)">.</span>
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#styles">Styles</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="navcta">
+      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobnav" id="mobnav">
+  <button class="close" id="mobClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <a href="#styles">Styles</a>
+  <a href="#services">Services</a>
+  <a href="#work">Work</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-primary" href="#contact" style="font-size:18px">Start a project</a>
+</div>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div data-enter>
+      <span class="eyebrow"><span class="dot"></span><span class="kick" style="color:var(--soft)">Now booking 2027 projects</span></span>
+      <h1>Websites that <span class="grad">don't look like<br>everyone else's.</span></h1>
+      <p class="lead">Workhorse is an independent digital studio building custom, high-end sites for businesses that refuse to blend in. No templates, no sameness — classic, sporty, high-tech, luxe, whatever the brand calls for. Built right, launched fast.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-ghost" href="#styles">See the range</a>
+      </div>
+      <div class="stats">
+        <div class="s"><b>100%</b><span>custom-built</span></div>
+        <div class="s"><b>7+</b><span>design languages</span></div>
+        <div class="s"><b>Days</b><span>not months</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STYLE SWITCHER -->
+<section class="band" id="styles">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">The range</span>
+      <h2>One layout. Any style you want.</h2>
+      <p>Same block of content — watch it become seven completely different brands. Tap a style. This is the versatility you're hiring.</p>
+    </div>
+
+    <div class="sw-tabs" role="tablist" aria-label="Design styles">
+      <button class="sw-tab" role="tab" aria-selected="true"  data-style="classic">Classic</button>
+      <button class="sw-tab" role="tab" aria-selected="false" data-style="sporty">Sporty</button>
+      <button class="sw-tab" role="tab" aria-selected="false" data-style="tech">High-Tech</button>
+      <button class="sw-tab" role="tab" aria-selected="false" data-style="luxe">Luxe</button>
+      <button class="sw-tab" role="tab" aria-selected="false" data-style="industrial">Industrial</button>
+      <button class="sw-tab" role="tab" aria-selected="false" data-style="playful">Playful</button>
+      <button class="sw-tab" role="tab" aria-selected="false" data-style="shop">Online Store</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <!-- CLASSIC -->
+      <article class="demo classic" data-key="classic" data-on>
+        <div class="copy">
+          <div class="brandrow"><span class="bmark">H</span><span class="bname">Hartwell &amp; Co.</span></div>
+          <span class="eye">Est. 1921 · Fine Interiors</span>
+          <h3>Timeless rooms, quietly made.</h3>
+          <p class="sub">Heritage craft and considered detail for homes that last a lifetime.</p>
+          <button class="dbtn" type="button" tabindex="-1">Book a consultation</button>
+          <div class="meta">CLASSIC · serif · cream &amp; ink</div>
+        </div>
+        <div class="art"><div class="orn"><b>H</b></div></div>
+      </article>
+      <!-- SPORTY -->
+      <article class="demo sporty" data-key="sporty">
+        <div class="copy">
+          <div class="brandrow"><span class="bmark">A</span><span class="bname">Apex Athletics</span></div>
+          <span class="eye">Train loud</span>
+          <h3>Go <span class="hl">harder</span> than yesterday.</h3>
+          <p class="sub">Performance gear built for people who don't do slow.</p>
+          <button class="dbtn" type="button" tabindex="-1">Shop the drop</button>
+          <div class="meta">SPORTY · condensed italic · volt</div>
+        </div>
+        <div class="art"><div class="big">GO</div></div>
+      </article>
+      <!-- TECH -->
+      <article class="demo tech" data-key="tech">
+        <div class="copy">
+          <div class="brandrow"><span class="bmark">N</span><span class="bname">Neural Systems</span></div>
+          <span class="eye">[ platform v3 ]</span>
+          <h3>Ship AI features <span class="hl">10x faster</span>.</h3>
+          <p class="sub">The infrastructure layer for teams building with models in production.</p>
+          <button class="dbtn" type="button" tabindex="-1">Start free trial →</button>
+          <div class="meta">HIGH-TECH · mono · grid &amp; glow</div>
+        </div>
+        <div class="art"><div class="ring"></div></div>
+      </article>
+      <!-- LUXE -->
+      <article class="demo luxe" data-key="luxe">
+        <div class="copy">
+          <div class="brandrow"><span class="bmark">M</span><span class="bname">Maison Noir</span></div>
+          <span class="eye">Atelier</span>
+          <h3>The art of less.</h3>
+          <p class="sub">Limited pieces, made slowly, worn for years.</p>
+          <button class="dbtn" type="button" tabindex="-1">View collection</button>
+          <div class="meta">LUXE · light sans · gold &amp; black</div>
+        </div>
+        <div class="art"><div class="mono"></div></div>
+      </article>
+      <!-- INDUSTRIAL -->
+      <article class="demo industrial" data-key="industrial">
+        <div class="copy">
+          <div class="brandrow"><span class="bmark">I</span><span class="bname">Ironworks Co.</span></div>
+          <span class="eye">// heavy duty</span>
+          <h3>Built to <span class="hl">take a beating</span>.</h3>
+          <p class="sub">Tools and fabrication for crews that work where it's rough.</p>
+          <button class="dbtn" type="button" tabindex="-1">Request a quote</button>
+          <div class="meta">INDUSTRIAL · black sans · amber</div>
+        </div>
+        <div class="art"><div class="num">01</div></div>
+      </article>
+      <!-- ONLINE STORE -->
+      <article class="demo shop" data-key="shop">
+        <div class="ship">Free shipping on orders over $50 · <b>Holiday sale up to 30% off</b></div>
+        <div class="sbar">
+          <span class="slogo"><i></i>Northlane</span>
+          <span class="ssearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search products</span>
+          <span class="sicons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg><span class="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><em>2</em></span></span>
+        </div>
+        <div class="sbody">
+          <div class="copy">
+            <span class="eye">Shop the sale</span>
+            <h3>Good stuff, <span class="hl">shipped fast</span>.</h3>
+            <p class="sub">Curated everyday goods with fast checkout, easy returns and real reviews.</p>
+            <div class="chips" id="shopChips"><button type="button" class="on" data-f="all">All</button><button type="button" data-f="audio">Audio</button><button type="button" data-f="footwear">Footwear</button><button type="button" data-f="home">Home</button><button type="button" data-f="watches">Watches</button></div>
+            <button class="dbtn" type="button" tabindex="-1">Shop all deals</button>
+            <div class="meta">ONLINE STORE · cart, search, reviews · checkout-ready</div>
+          </div>
+          <div class="grid" id="shopGrid"><div class="pc" data-cat="audio" data-all><div class="ph" style="background:#e8efe9"><span class="tag">Sale</span><svg viewBox="0 0 64 64" fill="none" stroke="#141414" stroke-width="4"><path d="M10 38V32a22 22 0 0 1 44 0v6"/><rect x="8" y="36" width="12" height="18" rx="4" fill="#141414"/><rect x="44" y="36" width="12" height="18" rx="4" fill="#141414"/></svg></div><div class="pn">Studio Wireless Headphones</div><div class="stars">★★★★★<small>(1,284)</small></div><div class="prow"><span class="pr">$129<s>$169</s></span><span class="add">+</span></div></div><div class="pc" data-cat="audio"><div class="ph" style="background:#e8efe9"><span class="tag n">New</span><svg viewBox="0 0 64 64"><rect x="10" y="22" width="44" height="28" rx="14" fill="#141414"/><circle cx="24" cy="36" r="6" fill="#e8efe9"/><circle cx="40" cy="36" r="6" fill="#e8efe9"/></svg></div><div class="pn">Pocket Earbuds Pro</div><div class="stars">★★★★☆<small>(3,102)</small></div><div class="prow"><span class="pr">$79</span><span class="add">+</span></div></div><div class="pc" data-cat="audio"><div class="ph" style="background:#e8efe9"><svg viewBox="0 0 64 64"><rect x="16" y="6" width="32" height="52" rx="8" fill="#141414"/><circle cx="32" cy="38" r="10" fill="#3a3a3a"/><circle cx="32" cy="38" r="4" fill="#1f6f4a"/><circle cx="32" cy="17" r="4" fill="#3a3a3a"/></svg></div><div class="pn">Bookshelf Speaker</div><div class="stars">★★★★★<small>(508)</small></div><div class="prow"><span class="pr">$99</span><span class="add">+</span></div></div><div class="pc" data-cat="audio"><div class="ph" style="background:#e8efe9"><span class="tag">Sale</span><svg viewBox="0 0 64 64"><rect x="6" y="14" width="52" height="38" rx="5" fill="#141414"/><circle cx="28" cy="33" r="14" fill="#2b2b2b"/><circle cx="28" cy="33" r="4" fill="#f0a500"/><path d="M48 20v18l-8 6" stroke="#cfcfcf" stroke-width="3" fill="none"/></svg></div><div class="pn">Belt-Drive Turntable</div><div class="stars">★★★★★<small>(219)</small></div><div class="prow"><span class="pr">$189<s>$229</s></span><span class="add">+</span></div></div><div class="pc" data-cat="footwear" data-all><div class="ph" style="background:#f1ece4"><span class="tag n">New</span><svg viewBox="0 0 64 64" fill="#141414"><path d="M6 40c0-8 2-16 6-18l6 4c4 3 10 4 14 2l4 6c8 2 18 4 22 10v6H6z"/><rect x="6" y="48" width="52" height="5" rx="2" fill="#1f6f4a"/></svg></div><div class="pn">Everyday Runner</div><div class="stars">★★★★☆<small>(612)</small></div><div class="prow"><span class="pr">$84</span><span class="add">+</span></div></div><div class="pc" data-cat="footwear"><div class="ph" style="background:#f1ece4"><svg viewBox="0 0 64 64" fill="#6b4a2b"><path d="M14 8h20v28c10 2 18 6 22 12v6H10V12z"/><rect x="10" y="50" width="46" height="6" rx="2" fill="#141414"/><path d="M20 14h10M20 20h10M20 26h10" stroke="#d8c3a5" stroke-width="2"/></svg></div><div class="pn">Leather Work Boot</div><div class="stars">★★★★★<small>(944)</small></div><div class="prow"><span class="pr">$139</span><span class="add">+</span></div></div><div class="pc" data-cat="footwear"><div class="ph" style="background:#f1ece4"><span class="tag">Sale</span><svg viewBox="0 0 64 64"><path d="M6 44c0-3 2-5 6-5h40c4 0 6 3 6 6v3H6z" fill="#141414"/><path d="M16 40c2-9 9-13 18-13s14 5 16 13h-6c-2-5-5-8-10-8s-10 3-12 8z" fill="#e5484d"/></svg></div><div class="pn">Recovery Slide</div><div class="stars">★★★★☆<small>(1,876)</small></div><div class="prow"><span class="pr">$32<s>$45</s></span><span class="add">+</span></div></div><div class="pc" data-cat="footwear"><div class="ph" style="background:#f1ece4"><svg viewBox="0 0 64 64" fill="#f2f2f2" stroke="#141414" stroke-width="3"><path d="M10 46V14h18v14c8 2 18 6 26 12v6z"/><rect x="8" y="46" width="48" height="8" rx="2" fill="#141414"/><path d="M14 20h10M14 26h10" /></svg></div><div class="pn">Classic High-Top</div><div class="stars">★★★★★<small>(2,457)</small></div><div class="prow"><span class="pr">$68</span><span class="add">+</span></div></div><div class="pc" data-cat="home" data-all><div class="ph" style="background:#efe9f3"><svg viewBox="0 0 64 64"><rect x="18" y="24" width="28" height="32" rx="5" fill="#141414"/><rect x="22" y="34" width="20" height="10" rx="2" fill="#f1e6cf"/><path d="M32 8c5 6 5 10 0 14-5-4-5-8 0-14z" fill="#f0a500"/></svg></div><div class="pn">Cedar &amp; Smoke Candle</div><div class="stars">★★★★★<small>(2,031)</small></div><div class="prow"><span class="pr">$28</span><span class="add">+</span></div></div><div class="pc" data-cat="home"><div class="ph" style="background:#efe9f3"><span class="tag n">New</span><svg viewBox="0 0 64 64"><rect x="12" y="18" width="32" height="36" rx="5" fill="#141414"/><path d="M44 26h6a6 6 0 0 1 0 12h-6" stroke="#141414" stroke-width="5" fill="none"/><path d="M22 6c-3 4 3 6 0 10M32 6c-3 4 3 6 0 10" stroke="#9a978f" stroke-width="2.5" fill="none"/></svg></div><div class="pn">Stoneware Mug Set</div><div class="stars">★★★★★<small>(763)</small></div><div class="prow"><span class="pr">$36</span><span class="add">+</span></div></div><div class="pc" data-cat="home"><div class="ph" style="background:#efe9f3"><span class="tag">Sale</span><svg viewBox="0 0 64 64"><path d="M18 30L26 6h12l8 24z" fill="#f0a500"/><rect x="30" y="30" width="4" height="20" fill="#141414"/><rect x="18" y="50" width="28" height="6" rx="3" fill="#141414"/></svg></div><div class="pn">Brass Desk Lamp</div><div class="stars">★★★★☆<small>(341)</small></div><div class="prow"><span class="pr">$74<s>$95</s></span><span class="add">+</span></div></div><div class="pc" data-cat="home"><div class="ph" style="background:#efe9f3"><svg viewBox="0 0 64 64"><path d="M32 36C20 34 14 22 16 10c10 2 16 12 16 26zM32 36c12-2 18-14 16-26-10 2-16 12-16 26z" fill="#1f6f4a"/><path d="M20 36h24l-4 22H24z" fill="#c76b3e"/></svg></div><div class="pn">Potted Snake Plant</div><div class="stars">★★★★★<small>(1,120)</small></div><div class="prow"><span class="pr">$42</span><span class="add">+</span></div></div><div class="pc" data-cat="watches" data-all><div class="ph" style="background:#e6ecf2"><span class="tag">Sale</span><svg viewBox="0 0 64 64" fill="none" stroke="#141414" stroke-width="4"><rect x="24" y="4" width="16" height="12" rx="2" fill="#141414"/><rect x="24" y="48" width="16" height="12" rx="2" fill="#141414"/><circle cx="32" cy="32" r="15"/><path d="M32 24v8l6 4"/></svg></div><div class="pn">Field Watch 38mm</div><div class="stars">★★★★★<small>(447)</small></div><div class="prow"><span class="pr">$149<s>$199</s></span><span class="add">+</span></div></div><div class="pc" data-cat="watches"><div class="ph" style="background:#e6ecf2"><span class="tag n">New</span><svg viewBox="0 0 64 64"><rect x="24" y="2" width="16" height="14" rx="3" fill="#141414"/><rect x="24" y="48" width="16" height="14" rx="3" fill="#141414"/><rect x="16" y="14" width="32" height="36" rx="9" fill="#141414"/><rect x="21" y="19" width="22" height="26" rx="5" fill="#1d3b2c"/><path d="M25 34l4-6 4 8 3-4h4" stroke="#5fe0a0" stroke-width="2.5" fill="none"/></svg></div><div class="pn">Active Smartwatch</div><div class="stars">★★★★☆<small>(2,688)</small></div><div class="prow"><span class="pr">$199</span><span class="add">+</span></div></div><div class="pc" data-cat="watches"><div class="ph" style="background:#e6ecf2"><svg viewBox="0 0 64 64"><rect x="24" y="4" width="16" height="12" rx="2" fill="#1d4f8c"/><rect x="24" y="48" width="16" height="12" rx="2" fill="#1d4f8c"/><circle cx="32" cy="32" r="17" fill="#1d4f8c"/><circle cx="32" cy="32" r="12" fill="#141414"/><path d="M32 24v8l5 3" stroke="#fff" stroke-width="3" fill="none"/></svg></div><div class="pn">Steel Dive Watch</div><div class="stars">★★★★★<small>(392)</small></div><div class="prow"><span class="pr">$229</span><span class="add">+</span></div></div><div class="pc" data-cat="watches"><div class="ph" style="background:#e6ecf2"><span class="tag">Sale</span><svg viewBox="0 0 64 64"><rect x="24" y="4" width="16" height="12" rx="2" fill="#6b4a2b"/><rect x="24" y="48" width="16" height="12" rx="2" fill="#6b4a2b"/><circle cx="32" cy="32" r="16" fill="#c9a24a"/><circle cx="32" cy="32" r="12" fill="#fbf6ea"/><path d="M32 25v7l5 3" stroke="#141414" stroke-width="2.5" fill="none"/></svg></div><div class="pn">Heritage Dress Watch</div><div class="stars">★★★★★<small>(181)</small></div><div class="prow"><span class="pr">$179<s>$219</s></span><span class="add">+</span></div></div></div>
+        </div>
+      </article>
+      <!-- PLAYFUL -->
+      <article class="demo playful" data-key="playful">
+        <div class="copy">
+          <div class="brandrow"><span class="bmark">P</span><span class="bname">Poppy</span></div>
+          <span class="eye">Hi there!</span>
+          <h3>Snacks that <span class="hl">spark joy</span>.</h3>
+          <p class="sub">Bright, better-for-you treats delivered to your door.</p>
+          <button class="dbtn" type="button" tabindex="-1">Grab a box</button>
+          <div class="meta">PLAYFUL · rounded · candy brights</div>
+        </div>
+        <div class="art"><div class="blob">🍬</div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">What I do</span>
+      <h2>Everything your brand needs to show up right.</h2>
+      <p>One studio, start to finish — so your site, your look, and your launch all sound like the same business.</p>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 9h18M8 21h8"/></svg></span>
+        <h3>Custom websites</h3>
+        <p>Fast, mobile-first sites built from scratch to fit your brand — not a theme everyone else is using.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18M3 12h18"/></svg></span>
+        <h3>Brand &amp; identity</h3>
+        <p>Logo, colors, type and a consistent look so your business reads as legit everywhere it appears.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16v12H5.2L4 17.5z"/><path d="M8 9h8M8 12h5"/></svg></span>
+        <h3>Social &amp; content</h3>
+        <p>Launch graphics, reels and a posting plan — set up and scheduled so your pages stay alive.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v6M12 8l8 4-8 4-8-4z"/><path d="M4 12v5l8 4 8-4v-5"/></svg></span>
+        <h3>Launch &amp; hosting</h3>
+        <p>Domain, deployment and a site that's live and updating automatically — handled, not homework.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 4-6"/></svg></span>
+        <h3>Local SEO</h3>
+        <p>Set up to be found by the customers near you who are already searching for what you do.</p>
+      </div>
+      <div class="card">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></span>
+        <h3>Ongoing care</h3>
+        <p>Updates, tweaks and new pages when you need them — a studio on call, not a one-and-done.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="band" id="work">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">Selected work</span>
+      <h2>Real clients, live sites.</h2>
+      <p>Built, branded and launched end to end. More rolling out as projects ship.</p>
+    </div>
+    <div class="work">
+      <a class="wcard" href="https://viamaxlogistics.com" target="_blank" rel="noopener">
+        <div class="thumb"><div class="mock mock-vl"><div class="bar"><i></i><i></i><i></i><span class="url">viamaxlogistics.com</span></div><div class="screen">
+          <div class="vx" aria-hidden="true">
+            <video autoplay muted loop playsinline preload="auto" poster="assets/viamax-hero-poster.jpg"><source src="assets/viamax-hero.mp4" type="video/mp4"></video>
+            <div class="veil"></div>
+            <div class="in">
+              <div class="top">
+                <div><h4>Box truck delivery with a liftgate. No loading dock needed.</h4><p class="lede">Viamax Logistics runs a 26 ft liftgate box truck from Florida up the East Coast through the DMV, the Tri-State area and New England. Pallets, furniture, appliances and job-site materials, picked up and set on the ground right where you need them.</p></div>
+                <div><img class="brand" src="assets/viamax-logo.png" width="700" height="606" alt=""><span class="phone"><small>Call or text for a same-day quote</small>(239) 306-4866</span><div class="ctas"><span class="b w">Request a quote</span><span class="b o">What we haul</span></div></div>
+              </div>
+              <p class="hours">Book anytime, 24/7. Pickups and deliveries by appointment. USDOT 4466347 · MC-1762104</p>
+            </div>
+          </div>
+        </div></div></div>
+        <div class="binfo">
+          <div><h3>Viamax Logistics</h3><p>Freight carrier · site · brand · video hero</p></div>
+          <span class="tag live">● Live</span>
+        </div>
+      </a>
+      <a class="wcard" href="#contact">
+        <div class="thumb"><div class="mock mock-soon"><div class="bar"><i></i><i></i><i></i><span class="url">yourbusiness.com</span></div><div class="screen"><span>Your project here</span></div></div></div>
+        <div class="binfo">
+          <div><h3>You're next</h3><p>Let's build something sharp</p></div>
+          <span class="arrowlink">Start<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="band" id="contact">
+  <div class="wrap">
+    <span class="kick">Let's talk</span>
+    <h2>Your business deserves a site that stands out.</h2>
+    <p>Tell me what you do and the vibe you're after. I'll handle the rest — site, brand, launch.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="mailto:hello@workhorsedigital.example">Email the studio</a>
+      <a class="btn btn-ghost" href="#styles">Pick your style first</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="logo"><span class="mark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 17l5-10 4 6 3-4 6 8z"/></svg></span>Workhorse Digital Co.</div>
+    <div>Websites · Brand · Launch</div>
+    <div class="fsoc">
+      <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2c3.2 0 3.6 0 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s0 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58 0-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.2 15.58 2.2 15.2 2.2 12s0-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.2 8.8 2.2 12 2.2zm0 1.8c-3.15 0-3.5 0-4.74.07-.9.04-1.38.19-1.7.32-.43.17-.74.37-1.06.69-.32.32-.52.63-.69 1.06-.13.32-.28.8-.32 1.7C4 8.5 4 8.85 4 12s0 3.5.07 4.74c.04.9.19 1.38.32 1.7.17.43.37.74.69 1.06.32.32.63.52 1.06.69.32.13.8.28 1.7.32 1.24.07 1.59.07 4.74.07s3.5 0 4.74-.07c.9-.04 1.38-.19 1.7-.32.43-.17.74-.37 1.06-.69.32-.32.52-.63.69-1.06.13-.32.28-.8.32-1.7.07-1.24.07-1.59.07-4.74s0-3.5-.07-4.74c-.04-.9-.19-1.38-.32-1.7a2.86 2.86 0 0 0-.69-1.06 2.86 2.86 0 0 0-1.06-.69c-.32-.13-.8-.28-1.7-.32C15.5 4 15.15 4 12 4zm0 3.06A4.94 4.94 0 1 0 16.94 12 4.94 4.94 0 0 0 12 7.06zm0 8.14A3.2 3.2 0 1 1 15.2 12 3.2 3.2 0 0 1 12 15.2zm6.3-8.34a1.15 1.15 0 1 1-1.15-1.15 1.15 1.15 0 0 1 1.15 1.15z"/></svg></a>
+      <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.77-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// nav scroll state
+const hdr=document.getElementById('hdr');
+const onScroll=()=>hdr.classList.toggle('scrolled',window.scrollY>24);
+onScroll();addEventListener('scroll',onScroll,{passive:true});
+
+// mobile menu
+const mob=document.getElementById('mobnav'),mBtn=document.getElementById('menuBtn'),mClose=document.getElementById('mobClose');
+const openMenu=o=>{mob.classList.toggle('open',o);mBtn.setAttribute('aria-expanded',o)};
+mBtn.onclick=()=>openMenu(true);mClose.onclick=()=>openMenu(false);
+mob.querySelectorAll('a').forEach(a=>a.onclick=()=>openMenu(false));
+
+// scale the live Viamax hero into its card
+document.querySelectorAll('.vx').forEach(v=>{
+  const scr=v.parentElement;
+  const fit=()=>{const k=scr.clientWidth/1040;v.style.transform='scale('+k+')';v.style.height=(scr.clientHeight/k)+'px'};
+  new ResizeObserver(fit).observe(scr);fit();
+  const vid=v.querySelector('video');const go=()=>vid.play().catch(()=>{});go();
+  document.addEventListener('touchstart',go,{once:true});
+});
+
+// online store category filter
+(function(){
+  const chips=document.querySelectorAll('#shopChips button'),cards=document.querySelectorAll('#shopGrid .pc');
+  const filt=f=>{chips.forEach(c=>c.classList.toggle('on',c.dataset.f===f));
+    let i=0;cards.forEach(c=>{const show=f==='all'?c.hasAttribute('data-all'):c.dataset.cat===f;c.hidden=!show;c.classList.remove('in');
+      if(show){void c.offsetWidth;c.style.animationDelay=(i++*60)+'ms';c.classList.add('in')}})};
+  chips.forEach(c=>c.addEventListener('click',()=>filt(c.dataset.f)));filt('all');
+})();
+
+// style switcher
+const tabs=[...document.querySelectorAll('.sw-tab')];
+const demos=[...document.querySelectorAll('.demo')];
+function show(key){
+  tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.style===key));
+  demos.forEach(d=>{const on=d.dataset.key===key;d.toggleAttribute('data-on',on)});
+}
+tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.style)));
+
+// hero node network
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.getElementById('net'),x=c.getContext('2d');let w,h,pts,raf;
+  const DPR=Math.min(devicePixelRatio||1,2);
+  function size(){w=c.width=innerWidth*DPR;h=c.height=c.offsetHeight*DPR;c.style.width=innerWidth+'px';
+    const n=Math.min(70,Math.round(innerWidth/22));
+    pts=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.28*DPR,vy:(Math.random()-.5)*.28*DPR}));}
+  function tick(){
+    x.clearRect(0,0,w,h);
+    for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+    for(let i=0;i<pts.length;i++){
+      for(let j=i+1;j<pts.length;j++){
+        const a=pts[i],b=pts[j],dx=a.x-b.x,dy=a.y-b.y,d=Math.hypot(dx,dy),max=150*DPR;
+        if(d<max){x.strokeStyle='rgba(54,224,198,'+(1-d/max)*.22+')';x.lineWidth=DPR;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke();}
+      }
+      x.fillStyle='rgba(120,200,255,.6)';x.beginPath();x.arc(pts[i].x,pts[i].y,1.5*DPR,0,7);x.fill();
+    }
+    raf=requestAnimationFrame(tick);
+  }
+  size();tick();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{cancelAnimationFrame(raf);size();tick();},180);});
+})();
+</script>
+</body>
+</html>
