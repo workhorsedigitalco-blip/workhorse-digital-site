@@ -1253,8 +1253,8 @@ document.querySelectorAll('.vx').forEach(v=>{
 
 // plan comparison slider
 (function(){const c=document.getElementById('cmp');if(!c)return;const st=document.getElementById('cmpStage'),r=document.getElementById('cmpR'),h=document.getElementById('cmpH');let pos=50,drag=false,auto=true,t0=performance.now();
-  const fit=()=>{const k=Math.max(c.clientWidth/1280,c.clientHeight/720);st.style.transform=`scale(${k})`};new ResizeObserver(fit).observe(c);fit();
-  const set=v=>{pos=Math.max(3,Math.min(97,v));r.style.clipPath=`inset(0 0 0 ${pos}%)`;h.style.left=pos+'%';h.setAttribute('aria-valuenow',Math.round(pos))};
+  let k=1;const fit=()=>{k=Math.max(c.clientWidth/1280,c.clientHeight/720);st.style.transform=`scale(${k})`;if(typeof pos!=='undefined')set(pos)};new ResizeObserver(fit).observe(c);fit();
+  function set(v){pos=Math.max(3,Math.min(97,v));r.style.clipPath=`inset(0 0 0 ${pos/100*c.clientWidth/k}px)`;h.style.left=pos+'%';h.setAttribute('aria-valuenow',Math.round(pos))}
   const at=e=>{const b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
   c.addEventListener('pointerdown',e=>{drag=true;auto=false;c.setPointerCapture(e.pointerId);at(e)});
   c.addEventListener('pointermove',e=>{if(drag)at(e)});['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>drag=false));
