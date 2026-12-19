@@ -2,3 +2,5 @@
 .git/**
 wrangler.jsonc
 .assetsignore
+.wrangler
+.wrangler/**
