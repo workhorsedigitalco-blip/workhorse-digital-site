@@ -459,41 +459,65 @@ body.bopen{overflow:hidden}
 .upsell input{accent-color:#fb4001;margin-top:3px}.upsell b{display:block}.upsell small{color:var(--soft);font-size:12.5px}
 
 
-/* ---------- COMPARE ---------- */
-.cmp{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 90px rgba(0,0,0,.5);aspect-ratio:16/9;user-select:none;touch-action:pan-y;margin-bottom:26px;cursor:ew-resize}
-.cmp-stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
-.cmp-pane{position:absolute;inset:0;overflow:hidden}
-.cmp-pane.cr{clip-path:inset(0 0 0 50%)}
-.cmp .pv .ph{padding:70px 40px}.cmp .pv .ph h1{font-size:58px}.cmp .pv .pn{padding:20px 40px}.cmp .pv .ps{padding:36px 40px}
-.cmp-tag{position:absolute;top:16px;z-index:5;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;border-radius:30px;pointer-events:none}
-.cmp-tag.l{left:16px;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.25)}
-.cmp-tag.r{right:16px;background:var(--accent);color:#141313}
-.cmp-handle{position:absolute;top:0;bottom:0;left:50%;width:4px;margin-left:-2px;background:#fff;z-index:6;box-shadow:0 0 20px rgba(0,0,0,.5)}
-.cmp-handle span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:52px;height:52px;border-radius:50%;background:var(--accent);color:#141313;display:grid;place-items:center;font:800 18px var(--body);box-shadow:0 8px 24px rgba(0,0,0,.45);border:3px solid #fff}
-.cmp-handle:focus-visible{outline:none}.cmp-handle:focus-visible span{box-shadow:0 0 0 4px rgba(255,255,255,.5),0 8px 24px rgba(0,0,0,.45)}
-.sg{position:absolute;inset:0;background:#050608;color:#eef4fa;font-family:var(--body);overflow:hidden}
-.sg-bg{position:absolute;inset:0;background:radial-gradient(60% 70% at 72% 60%,rgba(40,190,255,.25),transparent 60%),radial-gradient(50% 60% at 10% 100%,rgba(120,60,255,.18),transparent 60%),linear-gradient(180deg,#07090d,#030405)}
-.sg-grid{position:absolute;left:-10%;right:-10%;bottom:-30%;height:70%;background-image:linear-gradient(rgba(64,200,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(64,200,255,.18) 1px,transparent 1px);background-size:70px 70px;transform:perspective(500px) rotateX(62deg);transform-origin:50% 0;-webkit-mask:linear-gradient(transparent,#000 30%);animation:sgGrid 1.2s linear infinite}
-@keyframes sgGrid{to{background-position:0 70px}}
-.sg-nav{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;padding:26px 48px;z-index:5}
-.sg-nav b{font:26px 'Archivo Black',var(--sans);letter-spacing:.16em}.sg-nav b i{font-style:normal;color:#38d4ff}
-.sg-nav nav{margin-left:auto;display:flex;gap:28px;font:500 15px var(--body);color:#9fb0c3}
-.sg-nb{margin-left:28px;border:1px solid rgba(56,212,255,.6);color:#bff1ff;padding:10px 18px;border-radius:40px;font:600 14px var(--body);background:rgba(56,212,255,.08)}
-.sg-x{position:absolute;left:48px;top:130px;z-index:5;width:760px}
-.sg-ey{font:600 14px var(--mono);letter-spacing:.3em;color:#38d4ff;text-transform:uppercase}
-.sg-x h3{font:72px/0.95 'Archivo Black',var(--sans);text-transform:uppercase;margin:18px 0 20px;letter-spacing:0}
-.sg-x h3 em{font-style:normal;background:linear-gradient(90deg,#fff,#38d4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sg-x p{font-size:19px;color:#9fb0c3;max-width:30ch}
-.sg-cta{display:flex;gap:12px;margin-top:26px}.sg-cta span{padding:15px 26px;border-radius:40px;font:700 16px var(--body)}
-.sg-cta .a{background:linear-gradient(90deg,#38d4ff,#6f7bff);color:#041018;box-shadow:0 10px 40px rgba(56,212,255,.45)}.sg-cta .b{border:1px solid rgba(255,255,255,.25)}
-.sg-car{position:absolute;right:-30px;top:330px;width:720px;z-index:4}
-.sg-shine{animation:sgShine 3s ease-in-out infinite}
-@keyframes sgShine{0%{transform:skewX(-20deg) translateX(0)}60%,100%{transform:skewX(-20deg) translateX(1300px)}}
-.sg-streak{position:absolute;top:300px;left:-500px;width:420px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#bff1ff,transparent);filter:drop-shadow(0 0 8px #38d4ff);z-index:6;animation:sgStreak 2.8s ease-in infinite}
-@keyframes sgStreak{0%{transform:translateX(0);opacity:0}15%{opacity:1}70%{transform:translateX(1900px);opacity:0}100%{transform:translateX(1900px);opacity:0}}
-.sg-stats{position:absolute;left:48px;bottom:40px;display:flex;gap:14px;z-index:6}
-.sg-stats div{width:190px;padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
-.sg-stats b{display:block;font:28px 'Archivo Black',var(--sans)}.sg-stats span{font-size:13px;color:#8fa2b6}
+/* ---------- SIGNATURE TOOLKIT ---------- */
+
+.kit{display:grid;grid-template-columns:380px 1fr;gap:18px;margin-bottom:14px}
+.kit-tabs{display:flex;flex-direction:column;gap:8px}
+.kit-tabs button{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;color:var(--soft);cursor:pointer;transition:border-color .2s,background .2s,transform .15s;position:relative;overflow:hidden}
+.kit-tabs button b{display:block;color:var(--ink);font:700 17px var(--sans);margin-bottom:4px}
+.kit-tabs button span{font-size:14px;line-height:1.45}
+.kit-tabs button:hover{transform:translateX(3px);border-color:rgba(255,255,255,.25)}
+.kit-tabs button[aria-selected="true"]{border-color:var(--accent);background:linear-gradient(90deg,rgba(251,64,1,.14),var(--panel) 70%)}
+.kit-tabs button[aria-selected="true"]::after{content:"";position:absolute;left:0;bottom:0;height:3px;background:var(--accent);width:var(--prog,0%)}
+.kit-stage{position:relative;border-radius:22px;background:radial-gradient(70% 60% at 70% 20%,rgba(56,212,255,.14),transparent 60%),#07090d;border:1px solid rgba(56,212,255,.18);min-height:520px;padding:30px;overflow:hidden;color:#eef4fa}
+.kit-live{position:absolute;top:16px;right:16px;font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#bff1ff;display:flex;gap:8px;align-items:center;z-index:3}
+.kit-live i{width:7px;height:7px;border-radius:50%;background:#38d4ff;box-shadow:0 0 10px #38d4ff;animation:pulse 1.4s infinite}
+.kp{display:none;max-width:560px;margin:0 auto}
+.kp.on{display:block;animation:kin .4s ease}
+@keyframes kin{from{opacity:0;transform:translateY(10px)}}
+.kh small{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#38d4ff}
+.kh h4{font:800 28px var(--sans);margin:8px 0 20px;letter-spacing:-.02em}
+.kl{font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8fa2b6;margin:14px 0 8px}
+.kseg{display:flex;gap:8px}
+.kseg button,.kslots button,.kdays button{flex:1;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#eef4fa;padding:12px 8px;border-radius:12px;font:600 14.5px var(--body);cursor:pointer;transition:all .15s}
+.kseg button:hover,.kslots button:hover,.kdays button:hover{border-color:#38d4ff}
+.kseg button.on,.kslots button.on,.kdays button.on{background:linear-gradient(90deg,#38d4ff,#6f7bff);color:#041018;border-color:transparent}
+.kchk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kchk label{display:flex;gap:9px;align-items:center;font-size:14px;color:#cfe3f2;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:11px;cursor:pointer}
+.kchk input{accent-color:#38d4ff}
+.ktotal{display:flex;align-items:baseline;justify-content:space-between;margin:22px 0 14px;padding:16px 18px;border-radius:14px;background:rgba(56,212,255,.08);border:1px solid rgba(56,212,255,.3)}
+.ktotal span{color:#9fb0c3;font-size:14px}.ktotal b{font:44px 'Archivo Black',var(--sans);color:#fff}
+.kbtn{width:100%;padding:16px;border:none;border-radius:40px;background:linear-gradient(90deg,#38d4ff,#6f7bff);color:#041018;font:800 16px var(--body);cursor:pointer;box-shadow:0 10px 34px rgba(56,212,255,.35);transition:transform .15s}
+.kbtn:hover{transform:translateY(-2px)}.kbtn:disabled{opacity:.45;cursor:default;transform:none}
+.kmsg{margin-top:12px;text-align:center;color:#7ef0b8;font-weight:600}
+.kdays{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.kdays button{display:flex;flex-direction:column;gap:2px;align-items:center}.kdays button small{font-size:11px;opacity:.75}
+.kslots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 18px}
+.kslots button.taken{opacity:.3;text-decoration:line-through;pointer-events:none}
+.kphone{width:300px;height:400px;margin:0 auto 18px;border-radius:36px;border:10px solid #1d2026;background:radial-gradient(80% 60% at 50% 20%,#1d3b5a,#05070a);position:relative;overflow:hidden;padding:30px 14px}
+.kclock{text-align:center;font:200 64px var(--body);letter-spacing:-.02em}.kdate{text-align:center;color:#9fb0c3;margin-bottom:22px}
+.knotes{display:flex;flex-direction:column;gap:8px}
+.knote{background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border-radius:16px;padding:11px 12px;font-size:13px;line-height:1.35;animation:kdrop .5s cubic-bezier(.2,1.4,.4,1)}
+.knote b{display:flex;justify-content:space-between;font-size:12px;color:#cfe3f2;margin-bottom:3px}.knote b i{font-style:normal;opacity:.6;font-weight:400}
+@keyframes kdrop{from{opacity:0;transform:translateY(-30px) scale(.95)}}
+.kba{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:radial-gradient(60% 70% at 50% 40%,#123044,#05080c);cursor:ew-resize;touch-action:pan-y;user-select:none}
+.kba-img{position:absolute;inset:0;display:grid;place-items:center}
+.kba-img svg{width:86%}
+.kba-img em{position:absolute;bottom:12px;font:700 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;font-style:normal;background:rgba(0,0,0,.6);padding:6px 10px;border-radius:20px}
+.kba-img.after em{right:12px;color:#bff1ff}.kba-img.before em{left:12px}
+.kba-img.before{background:radial-gradient(60% 70% at 50% 40%,#2a2c2f,#101113);clip-path:inset(0 50% 0 0)}
+.kba-h{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#fff;z-index:2}
+.kba-h span{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#38d4ff;color:#041018;display:grid;place-items:center;font-weight:800;border:3px solid #fff}
+.kkpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kkpi div{border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:14px;background:rgba(255,255,255,.04)}
+.kkpi b{display:block;font:26px 'Archivo Black',var(--sans)}.kkpi span{font-size:12.5px;color:#8fa2b6}
+.kbars{display:flex;align-items:flex-end;gap:12px;height:170px;margin-top:22px;padding:0 4px;border-bottom:1px solid rgba(255,255,255,.12)}
+.kbars i{flex:1;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#38d4ff,#6f7bff);height:0;transition:height .9s cubic-bezier(.2,.8,.2,1)}
+.ksample{font-style:normal;margin-left:8px;color:#ffb38a;border:1px solid rgba(255,179,138,.4);padding:2px 6px;border-radius:6px;letter-spacing:.1em}
+.kit-note{color:var(--soft);font-size:15px;margin:0 0 26px;max-width:80ch}
+.range-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:24px;padding-top:22px;border-top:1px solid var(--line)}
+.range-cta p{color:var(--soft);font-size:16px;margin:0}
+@media(max-width:960px){.kit{grid-template-columns:1fr}.kit-tabs{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:4px}.kit-tabs button{flex:0 0 74%;scroll-snap-align:start}.kit-stage{padding:22px 16px;min-height:0}.kkpi{grid-template-columns:1fr 1fr}.kphone{width:260px;height:360px}.range-cta .btn{width:100%;justify-content:center}}
 .ctable{border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:22px}
 .cr2{display:grid;grid-template-columns:1.1fr 1fr 1fr;border-top:1px solid var(--line)}
 .cr2:first-child{border-top:none}
@@ -798,6 +822,10 @@ footer .fsoc svg{width:18px;height:18px}
         <div class="art ix" data-ix="playful" tabindex="0" aria-label="Interactive candy, tap to pop"><div class="blob">🍬</div><span class="hint">Tap the candy</span></div>
       </article>
     </div>
+    <div class="range-cta">
+      <p>Found a look you like? Make it yours in the studio. Fonts, colors, logo and all.</p>
+      <a class="btn btn-primary" href="#build" data-build data-from-range>Start a project with <span id="rangePick">Classic</span> →</a>
+    </div>
   </div>
   </div>
 </section>
@@ -807,56 +835,77 @@ footer .fsoc svg{width:18px;height:18px}
   <div class="wrap">
     <div class="shead">
       <span class="kick">Plans</span>
-      <h2>Same business. Two very different sites.</h2>
-      <p>Studio Launch turns your picks into a clean, professional site, fast. Signature Custom is a one-of-one build designed from scratch. Drag the slider to see the difference.</p>
+      <h2>Studio Launch gets you online.<br>Signature gets you <span style="color:var(--accent)">booked.</span></h2>
+      <p>Premium isn't more decoration. It's a site that works like a salesperson: it prices jobs, books appointments, alerts you to leads and shows you the results. Tap through a few things a Signature site can do.</p>
     </div>
 
-    <div class="cmp" id="cmp" aria-label="Drag to compare Studio Launch and Signature Custom">
-      <div class="cmp-stage" id="cmpStage">
-        <!-- STUDIO LAUNCH side -->
-        <div class="cmp-pane cl">
-          <div class="pv" style="--pbg:#05070e;--pink:#dff6ff;--pacc:#19f0ff;--psec:#0a1020;--pline:#16304a;--hf:'Archivo Black';--bf:Inter;--rad:40px;--pbtn:#111;border-radius:0;box-shadow:none;height:100%">
-            <div class="pn"><span class="pl">APEX Detail Co.</span><nav><span>Services</span><span>Work</span><span>About</span><span>Contact</span></nav><span class="pb" style="padding:8px 14px;font-size:13px">Get started</span></div>
-            <div class="ph"><div class="ey">Ceramic · Paint correction · Interior</div><h1>Showroom finish. Every time.</h1><p>Short supporting line about who you serve and why customers choose you.</p><div class="cta"><span class="pb">Get a quote</span><span class="pb o">Learn more</span></div></div>
-            <div class="ps"><h2>Services</h2><div class="g3"><div class="cd"><b>Express</b><span>Hand wash &amp; interior vacuum.</span></div><div class="cd"><b>Signature</b><span>Clay, polish and full interior.</span></div><div class="cd"><b>Ceramic</b><span>Long-term protection.</span></div></div></div>
+    <div class="kit" id="kit">
+      <div class="kit-tabs" role="tablist" aria-label="What a Signature site can do">
+        <button role="tab" aria-selected="true" data-k="quote"><b>Instant quote calculator</b><span>Visitors price their job in seconds, so you get leads that are ready to buy.</span></button>
+        <button role="tab" aria-selected="false" data-k="book"><b>Online booking</b><span>Customers pick a time themselves. No phone tag, no missed jobs.</span></button>
+        <button role="tab" aria-selected="false" data-k="alert"><b>Instant lead alerts</b><span>Your phone buzzes the second someone requests a quote or books.</span></button>
+        <button role="tab" aria-selected="false" data-k="ba"><b>Before &amp; after proof</b><span>Drag-to-reveal results that sell your work better than any paragraph.</span></button>
+        <button role="tab" aria-selected="false" data-k="report"><b>Monthly results report</b><span>See visits, quote requests and bookings, and what your site brought in.</span></button>
+      </div>
+      <div class="kit-stage">
+        <span class="kit-live"><i></i>Live demo · try it</span>
+        <!-- QUOTE -->
+        <div class="kp on" data-p="quote">
+          <div class="kh"><small>APEX Detail Co.</small><h4>Get your price in 10 seconds</h4></div>
+          <div class="kl">Vehicle</div><div class="kseg" data-g="veh"><button class="on" data-v="0">Sedan</button><button data-v="40">SUV</button><button data-v="70">Truck</button></div>
+          <div class="kl">Package</div><div class="kseg" data-g="pkg"><button data-v="149">Express</button><button class="on" data-v="299">Signature</button><button data-v="899">Ceramic</button></div>
+          <div class="kl">Add-ons</div><div class="kchk"><label><input type="checkbox" data-v="45">Pet hair removal +$45</label><label><input type="checkbox" data-v="60">Headlight restore +$60</label></div>
+          <div class="ktotal"><span>Your price</span><b id="kPrice">$299</b></div>
+          <button class="kbtn" id="kQuoteBtn">Lock in this price</button>
+          <div class="kmsg" id="kQuoteMsg" hidden>✓ Sent. APEX will confirm in minutes.</div>
+        </div>
+        <!-- BOOK -->
+        <div class="kp" data-p="book">
+          <div class="kh"><small>APEX Detail Co.</small><h4>Pick a day and time</h4></div>
+          <div class="kdays" id="kDays"></div>
+          <div class="kslots" id="kSlots"></div>
+          <button class="kbtn" id="kBookBtn" disabled>Choose a time</button>
+          <div class="kmsg" id="kBookMsg" hidden></div>
+        </div>
+        <!-- ALERT -->
+        <div class="kp" data-p="alert">
+          <div class="kphone"><div class="kclock" id="kClock">9:41</div><div class="kdate">Tuesday</div><div class="knotes" id="kNotes"></div></div>
+          <button class="kbtn" id="kAlertBtn">Simulate a new booking</button>
+        </div>
+        <!-- BEFORE/AFTER -->
+        <div class="kp" data-p="ba">
+          <div class="kh"><small>APEX Detail Co.</small><h4>Paint correction: drag to compare</h4></div>
+          <div class="kba" id="kBA">
+            <div class="kba-img after"><svg viewBox="0 0 820 300"><use href="#sgP" fill="url(#kaG)"/><path d="M318 104 C350 90 420 86 480 90 L540 96 C575 104 600 120 620 138 L300 146Z" fill="url(#sgG)"/><circle cx="205" cy="232" r="46" fill="url(#sgR)"/><circle cx="640" cy="232" r="46" fill="url(#sgR)"/></svg><em>After</em></div>
+            <div class="kba-img before" id="kBefore"><svg viewBox="0 0 820 300"><use href="#sgP" fill="#4b4f55"/><path d="M318 104 C350 90 420 86 480 90 L540 96 C575 104 600 120 620 138 L300 146Z" fill="#6b7178"/><g stroke="#8b8f94" stroke-width="1.4" opacity=".7"><path d="M120 190l60-8M210 176l40 10M330 160l70-6M420 168l60 12M520 150l50 4M600 172l70-10M150 205l90 2M480 196l120-4"/></g><circle cx="205" cy="232" r="46" fill="#2a2c30"/><circle cx="640" cy="232" r="46" fill="#2a2c30"/></svg><em>Before</em></div>
+            <div class="kba-h" id="kBAH"><span>‹ ›</span></div>
           </div>
         </div>
-        <!-- SIGNATURE side -->
-        <div class="cmp-pane cr" id="cmpR">
-          <div class="sg">
-            <div class="sg-bg"></div><div class="sg-grid"></div>
-            <div class="sg-nav"><b>APE<i>X</i></b><nav><span>Packages</span><span>Gallery</span><span>Reviews</span></nav><span class="sg-nb">Book a detail</span></div>
-            <div class="sg-x"><div class="sg-ey">Ceramic · Paint correction · Interior</div><h3>Showroom finish.<br><em>Every time.</em></h3><p>Hand-finished detailing for people who notice the details.</p><div class="sg-cta"><span class="a">Book your detail</span><span class="b">See the work</span></div></div>
-            <svg class="sg-car" viewBox="0 0 820 300" aria-hidden="true">
-              <defs><linearGradient id="sgB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3442"/><stop offset=".45" stop-color="#0e131a"/><stop offset="1" stop-color="#05070a"/></linearGradient>
-              <linearGradient id="sgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fdcff" stop-opacity=".55"/><stop offset="1" stop-color="#0b1a26" stop-opacity=".9"/></linearGradient>
-              <linearGradient id="sgS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#e8fbff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-              <path id="sgP" d="M40 205 C60 170 120 160 190 150 L300 95 C340 76 430 70 500 78 C560 86 610 112 650 140 C720 146 770 160 790 185 C800 200 798 220 790 228 L60 232 C45 230 36 220 40 205Z"/>
-              <clipPath id="sgC"><use href="#sgP"/></clipPath>
-              <radialGradient id="sgR"><stop offset="0" stop-color="#cfd8e3"/><stop offset=".55" stop-color="#5d6877"/><stop offset=".7" stop-color="#0a0c10"/><stop offset="1" stop-color="#000"/></radialGradient></defs>
-              <ellipse cx="420" cy="262" rx="380" ry="22" fill="#38d4ff" opacity=".18"/>
-              <use href="#sgP" fill="url(#sgB)" stroke="#3b4a5c" stroke-width="1.5"/>
-              <path d="M318 104 C350 90 420 86 480 90 L540 96 C575 104 600 120 620 138 L300 146Z" fill="url(#sgG)"/>
-              <path d="M455 90 L462 146" stroke="#0a0f15" stroke-width="7"/>
-              <path d="M70 198 C200 186 560 180 780 192" stroke="#38d4ff" stroke-width="2" opacity=".55" fill="none"/>
-              <g clip-path="url(#sgC)"><rect class="sg-shine" x="-200" y="60" width="160" height="200" fill="url(#sgS)" transform="skewX(-20)"/></g>
-              <path d="M760 172 l26 4 -4 10 -26 -2z" fill="#bff1ff"/>
-              <circle cx="205" cy="232" r="46" fill="url(#sgR)"/><circle cx="640" cy="232" r="46" fill="url(#sgR)"/>
-              <circle cx="205" cy="232" r="14" fill="#11151b"/><circle cx="640" cy="232" r="14" fill="#11151b"/>
-            </svg>
-            <i class="sg-streak"></i>
-            <div class="sg-stats"><div><b>4.9★</b><span>Average rating</span></div><div><b>1,200+</b><span>Cars finished</span></div><div><b>5 yr</b><span>Ceramic warranty</span></div></div>
-          </div>
+        <!-- REPORT -->
+        <div class="kp" data-p="report">
+          <div class="kh"><small>Your site · last 30 days <i class="ksample">Sample data</i></small><h4>What your site did this month</h4></div>
+          <div class="kkpi"><div><b data-n="1284">0</b><span>Visitors</span></div><div><b data-n="63">0</b><span>Quote requests</span></div><div><b data-n="27">0</b><span>Bookings</span></div><div><b data-n="8070" data-p="$">$0</b><span>Booked revenue</span></div></div>
+          <div class="kbars" id="kBars"></div>
+          <div class="kl" style="margin-top:6px">Bookings per week</div>
         </div>
       </div>
-      <span class="cmp-tag l">Studio Launch</span><span class="cmp-tag r">Signature Custom</span>
-      <div class="cmp-handle" id="cmpH" role="slider" tabindex="0" aria-label="Compare" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span>‹ ›</span></div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+        <linearGradient id="kaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3fc6ff"/><stop offset=".45" stop-color="#0c4f7a"/><stop offset="1" stop-color="#05121c"/></linearGradient>
+        <linearGradient id="sgG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fdcff" stop-opacity=".55"/><stop offset="1" stop-color="#0b1a26" stop-opacity=".9"/></linearGradient>
+        <path id="sgP" d="M40 205 C60 170 120 160 190 150 L300 95 C340 76 430 70 500 78 C560 86 610 112 650 140 C720 146 770 160 790 185 C800 200 798 220 790 228 L60 232 C45 230 36 220 40 205Z"/>
+        <radialGradient id="sgR"><stop offset="0" stop-color="#cfd8e3"/><stop offset=".55" stop-color="#5d6877"/><stop offset=".7" stop-color="#0a0c10"/><stop offset="1" stop-color="#000"/></radialGradient>
+      </defs></svg>
     </div>
+    <p class="kit-note">Studio Launch gives you a polished site with a contact form, which is perfect for getting online. Signature builds are planned around how your business makes money, and can include tools like these.</p>
 
     <div class="ctable" role="table" aria-label="Plan comparison">
       <div class="cr2 ch" role="row"><span role="columnheader"></span><span role="columnheader">Studio Launch</span><span role="columnheader" class="hi">Signature Custom</span></div>
       <div class="cr2" role="row"><span role="rowheader">Design</span><span role="cell">Your picks on one of our proven styles</span><span role="cell" class="hi">Designed from scratch, one-of-one</span></div>
       <div class="cr2" role="row"><span role="rowheader">Your logo &amp; colors</span><span role="cell">Dropped in from the studio</span><span role="cell" class="hi">Refined into a full brand look</span></div>
+      <div class="cr2" role="row"><span role="rowheader">Lead capture</span><span role="cell">Contact form</span><span role="cell" class="hi">Quote calculators, smart forms, booking</span></div>
+      <div class="cr2" role="row"><span role="rowheader">Lead alerts</span><span role="cell">Email</span><span role="cell" class="hi yes">✓ Instant alerts to your phone</span></div>
+      <div class="cr2" role="row"><span role="rowheader">Results reporting</span><span role="cell" class="no">—</span><span role="cell" class="hi yes">✓ Monthly report</span></div>
+      <div class="cr2" role="row"><span role="rowheader">Pages for Google</span><span role="cell">One page</span><span role="cell" class="hi">Pages for each service you offer</span></div>
       <div class="cr2" role="row"><span role="rowheader">Motion &amp; animation</span><span role="cell">Clean, light transitions</span><span role="cell" class="hi">Custom motion, scroll effects, interactions</span></div>
       <div class="cr2" role="row"><span role="rowheader">Video hero</span><span role="cell" class="no">—</span><span role="cell" class="hi yes">✓ Included</span></div>
       <div class="cr2" role="row"><span role="rowheader">Custom graphics &amp; details</span><span role="cell" class="no">—</span><span role="cell" class="hi yes">✓ Hand-made touches</span></div>
@@ -1237,9 +1286,9 @@ document.querySelectorAll('.vx').forEach(v=>{
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
   dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);$('bLogo').files=dt.files;$('bLogo').dispatchEvent(new Event('change'))}});
   $('bToSig').addEventListener('click',e=>{e.preventDefault();close();document.getElementById('plans').scrollIntoView({behavior:'smooth'})});
-  function open(){M.classList.add('open');document.body.classList.add('bopen');go(1);sync();$('bClose').focus()}
+  function open(k){if(k&&P[k]){st={...st,...P[k],style:k};if(k==='shop'&&!st.secs.includes('shop'))st.secs=[...st.secs,'shop']}M.classList.add('open');document.body.classList.add('bopen');go(1);sync();$('bClose').focus()}
   function close(){M.classList.remove('open');document.body.classList.remove('bopen');if(location.hash==='#build')history.replaceState(null,'',location.pathname)}
-  document.querySelectorAll('[data-build]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+  document.querySelectorAll('[data-build]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let k=null;if(a.hasAttribute('data-from-range')){const on=document.querySelector('.sw-tab[aria-selected="true"]');k=on&&on.dataset.style}open(k)}));
   $('bClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
   if(location.hash==='#build')open();
 })();
@@ -1251,22 +1300,46 @@ document.querySelectorAll('.vx').forEach(v=>{
   new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!user||!v.paused)v.play().catch(()=>{})}else v.pause()}),{threshold:.35}).observe(v);
 })();
 
-// plan comparison slider
-(function(){const c=document.getElementById('cmp');if(!c)return;const st=document.getElementById('cmpStage'),r=document.getElementById('cmpR'),h=document.getElementById('cmpH');let pos=50,drag=false,auto=true,t0=performance.now();
-  let k=1;const fit=()=>{k=Math.max(c.clientWidth/1280,c.clientHeight/720);st.style.transform=`scale(${k})`;if(typeof pos!=='undefined')set(pos)};new ResizeObserver(fit).observe(c);fit();
-  function set(v){pos=Math.max(3,Math.min(97,v));r.style.clipPath=`inset(0 0 0 ${pos/100*c.clientWidth/k}px)`;h.style.left=pos+'%';h.setAttribute('aria-valuenow',Math.round(pos))}
-  const at=e=>{const b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100)};
-  c.addEventListener('pointerdown',e=>{drag=true;auto=false;c.setPointerCapture(e.pointerId);at(e)});
-  c.addEventListener('pointermove',e=>{if(drag)at(e)});['pointerup','pointercancel'].forEach(ev=>c.addEventListener(ev,()=>drag=false));
-  h.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){auto=false;set(pos-5)}if(e.key==='ArrowRight'){auto=false;set(pos+5)}});
-  // gentle hint sweep until the visitor touches it
-  let vis=false;new IntersectionObserver(es=>es.forEach(x=>vis=x.isIntersecting),{threshold:.4}).observe(c);
-  (function loop(now){if(auto&&vis&&!matchMedia('(prefers-reduced-motion:reduce)').matches)set(45+30*Math.sin((now-t0)/1500));if(auto)requestAnimationFrame(loop)})(t0);
-  set(50);
+// Signature toolkit demos
+(function(){const K=document.getElementById('kit');if(!K)return;const $=id=>document.getElementById(id);
+  const tabs=[...K.querySelectorAll('.kit-tabs button')],panes=[...K.querySelectorAll('.kp')];let cur='quote',auto=true,t0=performance.now(),vis=false;const DWELL=7000;
+  function show(k,user){if(user)auto=false;cur=k;tabs.forEach(t=>{t.setAttribute('aria-selected',t.dataset.k===k);t.style.setProperty('--prog','0%')});panes.forEach(p=>p.classList.toggle('on',p.dataset.p===k));t0=performance.now();if(k==='report')report();if(k==='alert')resetAlert()}
+  tabs.forEach(t=>t.addEventListener('click',()=>{show(t.dataset.k,true);if(innerWidth<960)t.scrollIntoView({behavior:'smooth',inline:'start',block:'nearest'})}));
+  K.querySelector('.kit-stage').addEventListener('pointerdown',()=>auto=false);
+  new IntersectionObserver(es=>es.forEach(e=>vis=e.isIntersecting),{threshold:.35}).observe(K);
+  (function tick(now){if(auto&&vis){const p=(now-t0)/DWELL;const t=tabs.find(x=>x.dataset.k===cur);t.style.setProperty('--prog',Math.min(100,p*100)+'%');if(p>=1){const i=tabs.findIndex(x=>x.dataset.k===cur);show(tabs[(i+1)%tabs.length].dataset.k)}}else if(!vis)t0=now-((performance.now()-t0)%DWELL);requestAnimationFrame(tick)})(t0);
+  // quote calculator
+  const qp=K.querySelector('[data-p=quote]');let shown=299,anim;
+  function price(){const veh=+qp.querySelector('[data-g=veh] .on').dataset.v,pkg=+qp.querySelector('[data-g=pkg] .on').dataset.v;let add=0;qp.querySelectorAll('.kchk input:checked').forEach(c=>add+=+c.dataset.v);
+    const to=pkg+(pkg===899?veh*2:veh)+add;cancelAnimationFrame(anim);const from=shown,st=performance.now();(function f(n){const q=Math.min(1,(n-st)/400);shown=Math.round(from+(to-from)*(1-Math.pow(1-q,3)));$('kPrice').textContent='$'+shown.toLocaleString('en-US');if(q<1)anim=requestAnimationFrame(f)})(st);$('kQuoteMsg').hidden=true}
+  qp.querySelectorAll('.kseg').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));price()}));
+  qp.querySelectorAll('.kchk input').forEach(c=>c.addEventListener('change',price));
+  $('kQuoteBtn').onclick=()=>{$('kQuoteMsg').hidden=false;auto=false};
+  // booking
+  const D=['Mon','Tue','Wed','Thu','Fri'],T=['8:00','9:30','11:00','12:30','2:00','3:30'];let day=1,slot=null;
+  $('kDays').innerHTML=D.map((d,i)=>`<button data-i="${i}" class="${i===1?'on':''}">${d}<small>${['Jan 5','Jan 6','Jan 7','Jan 8','Jan 9'][i]}</small></button>`).join('');
+  function slots(){slot=null;$('kBookBtn').disabled=true;$('kBookBtn').textContent='Choose a time';$('kBookMsg').hidden=true;
+    $('kSlots').innerHTML=T.map((t,i)=>`<button data-t="${t}" class="${(i*7+day*3)%5===0?'taken':''}">${t}</button>`).join('')}
+  slots();$('kDays').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;$('kDays').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));slots()});
+  $('kSlots').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;slot=b.dataset.t;$('kSlots').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));$('kBookBtn').disabled=false;$('kBookBtn').textContent=`Book ${D[day]} at ${slot}`});
+  $('kBookBtn').onclick=()=>{$('kBookMsg').textContent=`✓ Confirmed: ${D[day]} ${slot}. Added to APEX's calendar and yours.`;$('kBookMsg').hidden=false;auto=false};
+  // lead alerts
+  const L=[['New booking','Marcus T. · Signature · Tue 11:00 · $299'],['New quote request','Dana R. · SUV · Ceramic · $979'],['New booking','Luis M. · Express · Wed 9:30 · $149'],['New 5★ review','"Truck looks brand new. Booking again!"']];let li=0;
+  function note(){const [h,b]=L[li%L.length];li++;const n=document.createElement('div');n.className='knote';n.innerHTML=`<b>APEX · ${h}<i>now</i></b>${b}`;$('kNotes').prepend(n);while($('kNotes').children.length>4)$('kNotes').lastChild.remove()}
+  function resetAlert(){$('kNotes').innerHTML='';li=0;setTimeout(()=>{if(cur==='alert')note()},700)}
+  $('kAlertBtn').onclick=()=>{note();auto=false};
+  // before/after
+  const ba=$('kBA'),bf=$('kBefore'),bh=$('kBAH');let drag=false;const setBA=x=>{const r=ba.getBoundingClientRect();const p=Math.max(2,Math.min(98,(x-r.left)/r.width*100));bf.style.clipPath=`inset(0 ${100-p}% 0 0)`;bh.style.left=p+'%'};
+  ba.addEventListener('pointerdown',e=>{drag=true;auto=false;ba.setPointerCapture(e.pointerId);setBA(e.clientX)});ba.addEventListener('pointermove',e=>{if(drag)setBA(e.clientX)});['pointerup','pointercancel'].forEach(v=>ba.addEventListener(v,()=>drag=false));
+  // report
+  const W=[3,5,4,6,7,9];$('kBars').innerHTML=W.map(()=>'<i></i>').join('');
+  function report(){const bars=[...$('kBars').children];bars.forEach(b=>b.style.height='0');requestAnimationFrame(()=>setTimeout(()=>bars.forEach((b,i)=>b.style.height=(W[i]/9*100)+'%'),60));
+    K.querySelectorAll('.kkpi b').forEach(b=>{const to=+b.dataset.n,pre=b.dataset.p||'',st=performance.now();(function f(n){const q=Math.min(1,(n-st)/1100);b.textContent=pre+Math.round(to*(1-Math.pow(1-q,3))).toLocaleString('en-US');if(q<1)requestAnimationFrame(f)})(st)})}
 })();
 
 // style switcher
 const tabs=[...document.querySelectorAll('.sw-tab')];
+tabs.forEach(t=>t.addEventListener('click',()=>{const n=document.getElementById('rangePick');if(n)n.textContent=t.textContent.trim()}));
 const demos=[...document.querySelectorAll('.demo')];
 function show(key){
   tabs.forEach(t=>t.setAttribute('aria-selected',t.dataset.style===key));
