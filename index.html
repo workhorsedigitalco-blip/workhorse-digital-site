@@ -351,7 +351,14 @@ body.bopen{overflow:hidden}
 .sw button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.15);cursor:pointer;transition:transform .15s}
 .sw button:hover{transform:scale(1.12)}
 .sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
-.sw input[type=color]{width:30px;height:30px;border:none;background:none;padding:0;cursor:pointer}
+.sw .cpick{position:relative;width:28px;height:28px;border-radius:50%;border:2px dashed rgba(255,255,255,.35);display:grid;place-items:center;cursor:pointer;transition:transform .15s,border-color .15s;color:var(--soft)}
+.sw .cpick:hover{transform:scale(1.12);border-color:#fff;color:#fff}
+.sw .cpick.on{border:2px solid #fff;box-shadow:0 0 0 2px var(--accent)}
+.sw .cpick svg{width:17px;height:17px;pointer-events:none}
+.sw .cpick svg path{fill:var(--cc,none);stroke:currentColor;stroke-width:2}
+.sw .cpick.on svg path{stroke:#fff}
+.sw .cpick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;padding:0}
+.sw .cpick:focus-within{outline:2px solid var(--accent);outline-offset:2px}
 .seg{display:flex;gap:6px}
 .seg button{flex:1;border:1px solid var(--line);background:var(--panel);color:var(--soft);padding:8px 6px;font-size:12.5px;cursor:pointer;border-radius:8px}
 .seg button.on{border-color:var(--accent);color:var(--ink);background:rgba(251,64,1,.12)}
@@ -1301,12 +1308,12 @@ document.querySelectorAll('.vx').forEach(v=>{
   // style buttons
   $('bStyles').innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-k="${k}"><i><b style="background:${v.bg};border:1px solid rgba(255,255,255,.2)"></b><b style="background:${v.acc}"></b><b style="background:${v.ink}"></b></i><span>${v.n}</span></button>`).join('');
   ['bHF','bBF'].forEach(id=>$(id).innerHTML=F.map(f=>`<option style="font-family:'${f}'">${f}</option>`).join(''));
-  document.querySelectorAll('.sw[data-var]').forEach(w=>{const v=w.dataset.var;w.innerHTML=SW[v].map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')+`<input type="color" aria-label="Custom color">`});
+  document.querySelectorAll('.sw[data-var]').forEach(w=>{const v=w.dataset.var;w.innerHTML=SW[v].map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')+`<label class="cpick" title="Pick your own color"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8C9.2 6.6 5.5 10.6 5.5 14.6a6.5 6.5 0 0 0 13 0c0-4-3.7-8-6.5-11.8z"/></svg><input type="color" aria-label="Pick your own color"></label>`});
   const lum=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000};
   function sync(){
     document.querySelectorAll('#bStyles button').forEach(b=>b.classList.toggle('on',b.dataset.k===st.style));
     $('bHF').value=st.hf;$('bBF').value=st.bf;
-    document.querySelectorAll('.sw[data-var]').forEach(w=>{const v=w.dataset.var;w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===st[v].toLowerCase()));w.querySelector('input').value=st[v]});
+    document.querySelectorAll('.sw[data-var]').forEach(w=>{const v=w.dataset.var;let hit=false;w.querySelectorAll('button').forEach(b=>{const on=b.dataset.c.toLowerCase()===st[v].toLowerCase();b.classList.toggle('on',on);hit=hit||on});const cp=w.querySelector('.cpick');cp.classList.toggle('on',!hit);cp.style.setProperty('--cc',hit?'none':st[v]);w.querySelector('input').value=st[v]});
     document.querySelectorAll('#bRad button').forEach(b=>b.classList.toggle('on',b.dataset.r===st.r));
     document.querySelectorAll('#bSecs input').forEach(c=>c.checked=st.secs.includes(c.value));
     render()}
