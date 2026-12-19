@@ -24,7 +24,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Bebas+Neue&family=Space+Grotesk:wght@500;700&family=Poppins:wght@400;600;800&family=DM+Serif+Display&family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#141313; --bg2:#1b1a1a; --panel:#1f1e1d; --line:rgba(255,255,255,.10);
@@ -316,6 +316,105 @@ nav.links a:hover{color:var(--ink)}nav.links a:hover::after{width:100%}
 .demo.shop .toast::before{content:"✓";width:18px;height:18px;border-radius:50%;background:#1f6f4a;display:grid;place-items:center;font-size:11px}
 @media(max-width:560px){#styles .frame{border-radius:18px;padding:18px 14px}.demo.shop .toast{top:62px;right:12px}}
 
+
+/* ---------- DESIGN STUDIO ---------- */
+body.bopen{overflow:hidden}
+#build [hidden]{display:none!important}
+#build{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none}
+#build.open{display:flex;animation:bfade .3s ease}
+@keyframes bfade{from{opacity:0}}
+.bwin{margin:auto;width:min(1240px,100%);height:min(860px,100%);background:var(--bg2);border:1px solid rgba(251,64,1,.35);border-radius:20px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.bhead{display:flex;align-items:center;gap:14px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.bhead img{height:28px}
+.bsteps{display:flex;gap:6px;margin-left:auto;margin-right:-4px;font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.bsteps span{padding:6px 10px;border-radius:20px;border:1px solid var(--line);color:var(--dim)}
+.bsteps span.on{border-color:var(--accent);color:var(--ink);background:rgba(251,64,1,.14)}
+.bx{margin-left:auto;background:none;border:1px solid var(--line);color:var(--ink);width:38px;height:38px;border-radius:9px;cursor:pointer;font-size:18px;flex:none}
+.bbody{flex:1;display:grid;grid-template-columns:340px 1fr;min-height:0}
+.bside{padding:18px;overflow:auto;border-right:1px solid var(--line)}
+.bside h4{font-family:var(--sans);font-size:18px;margin:4px 0 4px}
+.bside p.s{color:var(--soft);font-size:13.5px;margin-bottom:14px}
+.bgrp{margin-bottom:16px}
+.bgrp>label,.bgrp>.lab{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:7px}
+.bside input[type=text],.bside input[type=email],.bside input[type=tel],.bside select,.bside textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--ink);border-radius:9px;padding:10px 11px;font:14px var(--body)}
+.bside textarea{min-height:70px;resize:vertical}
+.bside select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.stylepick{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.stylepick button{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:10px;text-align:left;cursor:pointer;transition:all .15s}
+.stylepick button i{display:flex;gap:3px;margin-bottom:7px}
+.stylepick button i b{width:16px;height:16px;border-radius:4px;display:block}
+.stylepick button span{font-size:13px;font-weight:600}
+.stylepick button:hover{border-color:rgba(255,255,255,.3);transform:translateY(-2px)}
+.stylepick button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset;background:rgba(251,64,1,.08)}
+.sw{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.sw button{width:28px;height:28px;border-radius:50%;border:2px solid rgba(255,255,255,.15);cursor:pointer;transition:transform .15s}
+.sw button:hover{transform:scale(1.12)}
+.sw button.on{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
+.sw input[type=color]{width:30px;height:30px;border:none;background:none;padding:0;cursor:pointer}
+.seg{display:flex;gap:6px}
+.seg button{flex:1;border:1px solid var(--line);background:var(--panel);color:var(--soft);padding:8px 6px;font-size:12.5px;cursor:pointer;border-radius:8px}
+.seg button.on{border-color:var(--accent);color:var(--ink);background:rgba(251,64,1,.12)}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chk label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--soft);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 9px;cursor:pointer}
+.chk input{accent-color:#fb4001}
+.bfoot{display:flex;gap:10px;padding:14px 18px;border-top:1px solid var(--line);align-items:center}
+.bfoot .note{color:var(--dim);font-size:12.5px;margin-right:auto}
+.bstage{background:#0d0d0d;padding:18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.bbar{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.bbar .seg{margin-left:auto}
+.bbar .seg button{flex:none;padding:5px 10px}
+.pv-wrap{flex:1;display:flex;justify-content:center}
+.pv{--pbg:#fff;--pink:#111;--pacc:#fb4001;--psec:#f4f4f4;--pline:#e5e5e5;--hf:Inter;--bf:Inter;--rad:8px;width:100%;max-width:100%;background:var(--pbg);color:var(--pink);font-family:var(--bf),system-ui,sans-serif;border-radius:12px;overflow:hidden;transition:max-width .35s;box-shadow:0 20px 60px rgba(0,0,0,.5);align-self:flex-start}
+.pv.mob{max-width:380px}
+.pv h1,.pv h2,.pv h3,.pv .pl{font-family:var(--hf),system-ui,sans-serif}
+.pv .pn{display:flex;align-items:center;gap:16px;padding:14px 22px;border-bottom:1px solid var(--pline)}
+.pv .pl{font-weight:800;font-size:18px;letter-spacing:-.01em}
+.pv .pn nav{display:flex;gap:16px;margin-left:auto;font-size:13px;opacity:.75}
+.pv.mob .pn nav{display:none}
+.pv .pb{display:inline-flex;align-items:center;justify-content:center;background:var(--pacc);color:var(--pbtn,#fff);padding:11px 18px;font-weight:700;font-size:14px;border-radius:var(--rad);border:2px solid var(--pacc)}
+.pv .pb.o{background:transparent;color:var(--pink);border-color:var(--pline)}
+.pv .ph{padding:56px 22px;background:var(--psec);border-bottom:1px solid var(--pline);position:relative;overflow:hidden}
+.pv .ph .ey{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--pacc);font-weight:700}
+.pv .ph h1{font-size:clamp(28px,4.4vw,52px);line-height:1.02;margin:10px 0 12px;max-width:15ch}
+.pv .ph p{opacity:.75;max-width:44ch;font-size:15px}
+.pv .ph .cta{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.pv .ps{padding:40px 22px;border-bottom:1px solid var(--pline)}
+.pv .ps h2{font-size:26px;margin-bottom:16px}
+.pv .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.pv.mob .g3{grid-template-columns:1fr}
+.pv .cd{border:1px solid var(--pline);border-radius:var(--rad);padding:16px;background:var(--pbg)}
+.pv .cd b{display:block;font-family:var(--hf);font-size:16px;margin-bottom:5px}
+.pv .cd span{font-size:13px;opacity:.7}
+.pv .gal{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
+.pv .gal i{display:block;aspect-ratio:4/3;border-radius:var(--rad);background:linear-gradient(135deg,var(--psec),color-mix(in srgb,var(--pacc) 25%,var(--psec)))}
+.pv.mob .gal{grid-template-columns:1fr 1fr}
+.pv .rv{font-family:var(--hf);font-size:20px;line-height:1.35;max-width:40ch}
+.pv .rv small{display:block;font-family:var(--bf);font-size:13px;opacity:.6;margin-top:10px}
+.pv .stars{color:var(--pacc);letter-spacing:2px;margin-bottom:8px}
+.pv .fm{display:grid;gap:8px;max-width:420px}
+.pv .fm i{display:block;height:38px;border:1px solid var(--pline);border-radius:var(--rad);background:var(--pbg)}
+.pv .pr{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pv.mob .pr{grid-template-columns:1fr 1fr}
+.pv .pr div{border:1px solid var(--pline);border-radius:var(--rad);overflow:hidden}
+.pv .pr i{display:block;aspect-ratio:1;background:var(--psec)}
+.pv .pr span{display:flex;justify-content:space-between;padding:8px 10px;font-size:12.5px}
+.pv .bk{display:flex;gap:8px;flex-wrap:wrap}
+.pv .bk span{border:1px solid var(--pline);border-radius:var(--rad);padding:9px 12px;font-size:13px}
+.pv .bk span.on{background:var(--pacc);color:var(--pbtn,#fff);border-color:var(--pacc)}
+.pv .pf{padding:22px;font-size:12px;opacity:.6;display:flex;justify-content:space-between}
+.bdone{text-align:center;padding:30px 10px}
+.bdone h4{font-size:22px;margin-bottom:8px}
+@media(max-width:900px){
+  #build.open{display:block}
+  .bwin{height:100%;border-radius:0;border:none}
+  .bbody{grid-template-columns:1fr;grid-template-rows:40vh 1fr;overflow:hidden}
+  .bside{border-right:none;border-top:1px solid var(--line);overflow:auto}
+  .bstage{order:-1;padding:10px}
+  .bfoot{padding:10px 14px}.bfoot .note{display:none}
+  .bsteps{display:none}
+  .bbar .seg{display:none}
+}
+
 /* ---------- SERVICES ---------- */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .16s ease,border-color .18s,background .18s}
@@ -428,7 +527,7 @@ footer .fsoc svg{width:18px;height:18px}
       <a href="#contact">Contact</a>
     </nav>
     <div class="navcta">
-      <a class="btn btn-primary" href="#contact">Start a project</a>
+      <a class="btn btn-primary" href="#build" data-build>Start a project</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
@@ -440,7 +539,7 @@ footer .fsoc svg{width:18px;height:18px}
   <a href="#services">Services</a>
   <a href="#work">Work</a>
   <a href="#contact">Contact</a>
-  <a class="btn btn-primary" href="#contact" style="font-size:18px">Start a project</a>
+  <a class="btn btn-primary" href="#build" data-build style="font-size:18px">Start a project</a>
 </div>
 
 <main id="top">
@@ -454,7 +553,7 @@ footer .fsoc svg{width:18px;height:18px}
       <h1>Websites that <span class="grad">don't look like<br>everyone else's.</span></h1>
       <p class="lead">Workhorse is an independent digital studio building custom, high-end sites for businesses that refuse to blend in. No templates, no sameness — classic, sporty, high-tech, luxe, whatever the brand calls for. Built right, launched fast.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#contact">Start a project</a>
+        <a class="btn btn-primary" href="#build" data-build>Start a project</a>
         <a class="btn btn-ghost" href="#styles">See the range</a>
       </div>
       <div class="stats">
@@ -656,7 +755,7 @@ footer .fsoc svg{width:18px;height:18px}
           <span class="tag live">● Live</span>
         </div>
       </a>
-      <a class="wcard" href="#contact">
+      <a class="wcard" href="#build" data-build>
         <div class="thumb"><div class="mock mock-soon"><div class="bar"><i></i><i></i><i></i><span class="url">yourbusiness.com</span></div><div class="screen"><span>Your project here</span></div></div></div>
         <div class="binfo">
           <div><h3>You're next</h3><p>Let's build something sharp</p></div>
@@ -672,15 +771,82 @@ footer .fsoc svg{width:18px;height:18px}
   <div class="wrap">
     <span class="kick">Let's talk</span>
     <h2>Your business deserves a site that stands out.</h2>
-    <p>Tell me what you do and the vibe you're after. I'll handle the rest — site, brand, launch.</p>
+    <p>Design your own look in two minutes — pick a style, tune the fonts and colors, and send it over. I'll build the real thing.</p>
     <div class="cta">
-      <a class="btn btn-primary" href="mailto:hello@workhorsedigital.example">Email the studio</a>
-      <a class="btn btn-ghost" href="#styles">Pick your style first</a>
-    </div>
+      <a class="btn btn-primary" href="#build" data-build>Design your site</a>
+      <a class="btn btn-ghost" href="mailto:workhorsedigitalco@gmail.com">workhorsedigitalco@gmail.com</a>
+          </div>
   </div>
 </section>
 
 </main>
+
+
+<!-- DESIGN STUDIO -->
+<div id="build" role="dialog" aria-modal="true" aria-label="Design your site">
+ <div class="bwin">
+  <div class="bhead">
+    <img src="assets/workhorse-logo.png" alt="Workhorse Digital Co.">
+    <div class="bsteps"><span data-s="1" class="on">1 · Style</span><span data-s="2">2 · Customize</span><span data-s="3">3 · Send</span></div>
+    <button class="bx" id="bClose" aria-label="Close">✕</button>
+  </div>
+  <div class="bbody">
+   <aside class="bside">
+    <!-- step 1 -->
+    <div data-step="1">
+      <h4>Pick a starting style</h4>
+      <p class="s">Every style is fully customizable in the next step.</p>
+      <div class="stylepick" id="bStyles"></div>
+      <div class="bgrp" style="margin-top:16px"><label for="bName">Business name</label><input type="text" id="bName" placeholder="Your Business Co." maxlength="40"></div>
+      <div class="bgrp"><label for="bTag">Headline</label><input type="text" id="bTag" placeholder="What you do, in one line" maxlength="70"></div>
+    </div>
+    <!-- step 2 -->
+    <div data-step="2" hidden>
+      <h4>Make it yours</h4>
+      <p class="s">Watch the preview update as you go.</p>
+      <div class="bgrp"><label for="bHF">Headline font</label><select id="bHF"></select></div>
+      <div class="bgrp"><label for="bBF">Body font</label><select id="bBF"></select></div>
+      <div class="bgrp"><span class="lab">Accent / button color</span><div class="sw" data-var="acc"></div></div>
+      <div class="bgrp"><span class="lab">Text color</span><div class="sw" data-var="ink"></div></div>
+      <div class="bgrp"><span class="lab">Page background</span><div class="sw" data-var="bg"></div></div>
+      <div class="bgrp"><span class="lab">Section background</span><div class="sw" data-var="sec"></div></div>
+      <div class="bgrp"><span class="lab">Border color</span><div class="sw" data-var="line"></div></div>
+      <div class="bgrp"><span class="lab">Button shape</span><div class="seg" id="bRad"><button data-r="0">Square</button><button data-r="8px">Rounded</button><button data-r="40px">Pill</button></div></div>
+      <div class="bgrp"><span class="lab">Sections</span><div class="chk" id="bSecs">
+        <label><input type="checkbox" value="services" checked>Services</label>
+        <label><input type="checkbox" value="gallery" checked>Photo gallery</label>
+        <label><input type="checkbox" value="reviews" checked>Reviews</label>
+        <label><input type="checkbox" value="shop">Online shop</label>
+        <label><input type="checkbox" value="booking">Booking</label>
+        <label><input type="checkbox" value="contact" checked>Contact form</label>
+      </div></div>
+    </div>
+    <!-- step 3 -->
+    <div data-step="3" hidden>
+      <h4>Send me your design</h4>
+      <p class="s">I'll reply within one business day with next steps and a quote.</p>
+      <form id="bForm">
+      <div class="bgrp"><label for="fN">Your name</label><input type="text" id="fN" required autocomplete="name"></div>
+      <div class="bgrp"><label for="fE">Email</label><input type="email" id="fE" required autocomplete="email"></div>
+      <div class="bgrp"><label for="fP">Phone (optional)</label><input type="tel" id="fP" autocomplete="tel"></div>
+      <div class="bgrp"><label for="fT">Type of business</label><input type="text" id="fT" placeholder="e.g. trucking, salon, apparel"></div>
+      <div class="bgrp"><label for="fNo">Anything else?</label><textarea id="fNo" placeholder="Pages you need, your current site, timeline…"></textarea></div>
+      </form>
+      <div class="bdone" id="bDone" hidden><h4>Design sent 🎉</h4><p class="s">Your email app opened with your full design attached as a brief. Hit send and I'll take it from there.</p></div>
+    </div>
+   </aside>
+   <section class="bstage">
+    <div class="bbar"><span>LIVE PREVIEW</span><div class="seg" id="bView"><button data-v="desk" class="on">Desktop</button><button data-v="mob">Mobile</button></div></div>
+    <div class="pv-wrap"><div class="pv" id="pv"></div></div>
+   </section>
+  </div>
+  <div class="bfoot">
+    <span class="note" id="bNote">Free to try — no commitment.</span>
+    <button class="btn btn-ghost" id="bBack" hidden>Back</button>
+    <button class="btn btn-primary" id="bNext">Customize →</button>
+  </div>
+ </div>
+</div>
 
 <footer>
   <div class="wrap">
@@ -757,6 +923,76 @@ document.querySelectorAll('.vx').forEach(v=>{
     document.querySelectorAll('#shopGrid .add').forEach(b=>b.addEventListener('click',()=>{n++;em.textContent=n;cart.classList.remove('bump');void cart.offsetWidth;cart.classList.add('bump');
       b.textContent='✓';b.classList.add('done');setTimeout(()=>{b.textContent='+';b.classList.remove('done')},1200);
       toast.textContent='Added: '+b.closest('.pc').querySelector('.pn').textContent.replace('&amp;','&');toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1800)}))}
+})();
+
+// ===== DESIGN STUDIO =====
+(function(){
+  const M=document.getElementById('build');if(!M)return;
+  const F=['Inter','Poppins','Space Grotesk','Playfair Display','DM Serif Display','Bebas Neue','Archivo Black','Barlow Condensed','Georgia'];
+  const P={
+    classic:{n:'Classic',hf:'Playfair Display',bf:'Georgia',acc:'#23201a',ink:'#23201a',bg:'#f6f1e7',sec:'#eadfca',line:'#d9c9a6',r:'0',btn:'#f6f1e7',ey:'Est. 1921'},
+    sporty:{n:'Sporty',hf:'Bebas Neue',bf:'Inter',acc:'#d4ff2e',ink:'#ffffff',bg:'#0d0d0f',sec:'#16161a',line:'#2a2a30',r:'4px',btn:'#0d0d0f',ey:'Train loud'},
+    tech:{n:'High-Tech',hf:'Space Grotesk',bf:'Inter',acc:'#19f0ff',ink:'#dff6ff',bg:'#05070e',sec:'#0a1020',line:'#16304a',r:'6px',btn:'#05070e',ey:'Platform v3'},
+    luxe:{n:'Luxe',hf:'DM Serif Display',bf:'Inter',acc:'#bfa06a',ink:'#eee7dc',bg:'#111010',sec:'#191716',line:'#2c2824',r:'0',btn:'#111010',ey:'Atelier'},
+    industrial:{n:'Industrial',hf:'Archivo Black',bf:'Barlow Condensed',acc:'#f5a623',ink:'#ece7df',bg:'#1c1b18',sec:'#24231f',line:'#3a382f',r:'0',btn:'#1c1b18',ey:'Heavy duty'},
+    playful:{n:'Playful',hf:'Poppins',bf:'Poppins',acc:'#7c5cff',ink:'#2b2140',bg:'#fff4e6',sec:'#ffe7cc',line:'#f3d6b4',r:'40px',btn:'#ffffff',ey:'Hi there!'},
+    shop:{n:'Online Store',hf:'Inter',bf:'Inter',acc:'#1f6f4a',ink:'#141414',bg:'#ffffff',sec:'#f7f7f5',line:'#e7e5e0',r:'40px',btn:'#ffffff',ey:'Shop the sale'}};
+  const SW={acc:['#fb4001','#1f6f4a','#2563eb','#7c5cff','#e5484d','#d4ff2e','#19f0ff','#bfa06a','#f5a623','#141414'],
+            ink:['#111111','#23201a','#2b2140','#1e293b','#ffffff','#eee7dc','#dff6ff'],
+            bg:['#ffffff','#f6f1e7','#fff4e6','#f7f7f5','#0d0d0f','#111010','#05070e','#1c1b18'],
+            sec:['#f4f4f4','#eadfca','#ffe7cc','#eef3f0','#16161a','#191716','#0a1020','#24231f'],
+            line:['#e5e5e5','#d9c9a6','#f3d6b4','#cbd5e1','#2a2a30','#3a382f','#16304a','#bfa06a']};
+  let st={style:'shop',...P.shop,name:'',tag:'',secs:['services','gallery','reviews','contact'],view:'desk'},step=1;
+  const $=id=>document.getElementById(id),pv=$('pv');
+  // style buttons
+  $('bStyles').innerHTML=Object.entries(P).map(([k,v])=>`<button type="button" data-k="${k}"><i><b style="background:${v.bg};border:1px solid rgba(255,255,255,.2)"></b><b style="background:${v.acc}"></b><b style="background:${v.ink}"></b></i><span>${v.n}</span></button>`).join('');
+  ['bHF','bBF'].forEach(id=>$(id).innerHTML=F.map(f=>`<option style="font-family:'${f}'">${f}</option>`).join(''));
+  document.querySelectorAll('.sw[data-var]').forEach(w=>{const v=w.dataset.var;w.innerHTML=SW[v].map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="${c}"></button>`).join('')+`<input type="color" aria-label="Custom color">`});
+  const lum=h=>{const n=parseInt(h.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000};
+  function sync(){
+    document.querySelectorAll('#bStyles button').forEach(b=>b.classList.toggle('on',b.dataset.k===st.style));
+    $('bHF').value=st.hf;$('bBF').value=st.bf;
+    document.querySelectorAll('.sw[data-var]').forEach(w=>{const v=w.dataset.var;w.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c.toLowerCase()===st[v].toLowerCase()));w.querySelector('input').value=st[v]});
+    document.querySelectorAll('#bRad button').forEach(b=>b.classList.toggle('on',b.dataset.r===st.r));
+    document.querySelectorAll('#bSecs input').forEach(c=>c.checked=st.secs.includes(c.value));
+    render()}
+  function render(){
+    const btn=lum(st.acc)>150?'#111111':'#ffffff';
+    Object.entries({'--pbg':st.bg,'--pink':st.ink,'--pacc':st.acc,'--psec':st.sec,'--pline':st.line,'--hf':`'${st.hf}'`,'--bf':`'${st.bf}'`,'--rad':st.r,'--pbtn':btn}).forEach(([k,v])=>pv.style.setProperty(k,v));
+    pv.classList.toggle('mob',st.view==='mob'||innerWidth<900);
+    const nm=esc(st.name)||'Your Business Co.',tg=esc(st.tag)||'A headline that sells what you do.';
+    const S={services:`<div class="ps"><h2>Services</h2><div class="g3"><div class="cd"><b>Signature service</b><span>What you're known for, in one line.</span></div><div class="cd"><b>Second offer</b><span>Another way you help customers.</span></div><div class="cd"><b>Add-on</b><span>The extra that makes it easy.</span></div></div></div>`,
+      gallery:`<div class="ps"><h2>Our work</h2><div class="gal"><i></i><i></i><i></i></div></div>`,
+      reviews:`<div class="ps"><div class="stars">★★★★★</div><p class="rv">“Professional, fast, and the result looked better than we imagined.”<small>— A happy customer</small></p></div>`,
+      shop:`<div class="ps"><h2>Shop</h2><div class="pr"><div><i></i><span><b>Product one</b>$48</span></div><div><i></i><span><b>Product two</b>$64</span></div><div><i></i><span><b>Product three</b>$32</span></div></div></div>`,
+      booking:`<div class="ps"><h2>Book a time</h2><div class="bk"><span>Mon 9:00</span><span class="on">Tue 11:30</span><span>Wed 2:00</span><span>Thu 4:30</span></div></div>`,
+      contact:`<div class="ps"><h2>Get in touch</h2><div class="fm"><i></i><i></i><i style="height:76px"></i><span class="pb" style="justify-self:start">Send message</span></div></div>`};
+    pv.innerHTML=`<div class="pn"><span class="pl">${nm}</span><nav><span>Services</span><span>Work</span><span>About</span><span>Contact</span></nav><span class="pb" style="padding:8px 14px;font-size:13px">Get started</span></div>
+      <div class="ph"><div class="ey">${esc(P[st.style].ey)}</div><h1>${tg}</h1><p>Short supporting line about who you serve and why customers choose you.</p><div class="cta"><span class="pb">Get a quote</span><span class="pb o">Learn more</span></div></div>
+      ${['services','gallery','reviews','shop','booking','contact'].filter(k=>st.secs.includes(k)).map(k=>S[k]).join('')}
+      <div class="pf"><span>© ${nm}</span><span>Site by Workhorse Digital Co.</span></div>`}
+  const esc=t=>String(t||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // events
+  $('bStyles').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;st={...st,...P[k],style:k};if(k==='shop'&&!st.secs.includes('shop'))st.secs=[...st.secs,'shop'];sync()});
+  $('bName').addEventListener('input',e=>{st.name=e.target.value;render()});$('bTag').addEventListener('input',e=>{st.tag=e.target.value;render()});
+  $('bHF').addEventListener('change',e=>{st.hf=e.target.value;render()});$('bBF').addEventListener('change',e=>{st.bf=e.target.value;render()});
+  document.querySelectorAll('.sw[data-var]').forEach(w=>{const v=w.dataset.var;w.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st[v]=b.dataset.c;sync()}});w.querySelector('input').addEventListener('input',e=>{st[v]=e.target.value;sync()})});
+  $('bRad').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st.r=b.dataset.r;sync()}});
+  $('bSecs').addEventListener('change',()=>{st.secs=[...document.querySelectorAll('#bSecs input:checked')].map(c=>c.value);render()});
+  $('bView').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.view=b.dataset.v;document.querySelectorAll('#bView button').forEach(x=>x.classList.toggle('on',x===b));render()});
+  function go(n){step=n;document.querySelectorAll('[data-step]').forEach(d=>d.hidden=+d.dataset.step!==n);document.querySelectorAll('.bsteps span').forEach(s=>s.classList.toggle('on',+s.dataset.s===n));
+    $('bBack').hidden=n===1;$('bNext').textContent=n===1?'Customize →':n===2?'Next: send it →':'Send my design';$('bNext').hidden=false;$('bDone').hidden=true;$('bForm').hidden=false;document.querySelector('.bside').scrollTop=0}
+  $('bBack').onclick=()=>go(step-1);
+  $('bNext').onclick=()=>{if(step<3)return go(step+1);const f=$('bForm');if(!f.reportValidity())return;
+    const v=id=>$(id).value.trim();
+    const body=[`NEW DESIGN REQUEST — Workhorse Digital Co.`,``,`Name: ${v('fN')}`,`Email: ${v('fE')}`,`Phone: ${v('fP')||'-'}`,`Business type: ${v('fT')||'-'}`,``,`— DESIGN —`,`Business name: ${st.name||'-'}`,`Headline: ${st.tag||'-'}`,`Starting style: ${P[st.style].n}`,`Headline font: ${st.hf}`,`Body font: ${st.bf}`,`Accent/buttons: ${st.acc}`,`Text: ${st.ink}`,`Page background: ${st.bg}`,`Section background: ${st.sec}`,`Borders: ${st.line}`,`Button shape: ${({'0':'Square','8px':'Rounded','40px':'Pill'})[st.r]||st.r}`,`Sections: ${st.secs.join(', ')}`,``,`Notes: ${v('fNo')||'-'}`].join('\n');
+    location.href='mailto:workhorsedigitalco@gmail.com?subject='+encodeURIComponent('Design request: '+(st.name||v('fN')))+'&body='+encodeURIComponent(body);
+    f.hidden=true;$('bDone').hidden=false;$('bNext').hidden=true};
+  function open(){M.classList.add('open');document.body.classList.add('bopen');go(1);sync();$('bClose').focus()}
+  function close(){M.classList.remove('open');document.body.classList.remove('bopen');if(location.hash==='#build')history.replaceState(null,'',location.pathname)}
+  document.querySelectorAll('[data-build]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();open()}));
+  $('bClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
+  if(location.hash==='#build')open();
 })();
 
 // style switcher
