@@ -24,7 +24,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&family=Playfair+Display:ital,wght@0,600;1,600&family=Bebas+Neue&family=Space+Grotesk:wght@500;700&family=Poppins:wght@400;600;800&family=DM+Serif+Display&family=Archivo+Black&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/workhorse-logo.png" fetchpriority="high">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Archivo+Black&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Archivo+Black&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Grotesk:wght@500;700&family=Archivo+Black&family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{
   --bg:#141313; --bg2:#1b1a1a; --panel:#1f1e1d; --line:rgba(255,255,255,.10);
@@ -50,7 +51,7 @@ h1,h2,h3{font-family:var(--sans);font-weight:700;line-height:1.02;letter-spacing
 .btn-ghost:hover{transform:translateY(-2px);border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.03)}
 .btn-ghost:active{transform:translateY(0)}
 section{position:relative}
-main>section{scroll-margin-top:84px}
+main>section,#prices{scroll-margin-top:84px}
 
 /* ---------- NAV ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .3s,backdrop-filter .3s,border-color .3s;border-bottom:1px solid transparent}
@@ -476,7 +477,7 @@ body.bopen{overflow:hidden}
 .kp.on{display:block;animation:kin .4s ease}
 @keyframes kin{from{opacity:0;transform:translateY(10px)}}
 .kh small{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:#38d4ff}
-.kh h4{font:800 28px var(--sans);margin:8px 0 20px;letter-spacing:-.02em}
+.kh h3{font:800 28px var(--sans);margin:8px 0 20px;letter-spacing:-.02em}
 .kl{font:600 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#8fa2b6;margin:14px 0 8px}
 .kseg{display:flex;gap:8px}
 .kseg button,.kslots button,.kdays button{flex:1;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:#eef4fa;padding:12px 8px;border-radius:12px;font:600 14.5px var(--body);cursor:pointer;transition:all .15s}
@@ -532,6 +533,40 @@ body.bopen{overflow:hidden}
 @media(prefers-reduced-motion:reduce){.sg-grid,.sg-shine,.sg-streak{animation:none}}
 @media(max-width:700px){.cmp{aspect-ratio:4/3}.cmp-tag{top:10px;font-size:9.5px;padding:5px 8px;letter-spacing:.1em}.cmp-tag.l{left:10px}.cmp-tag.r{right:10px}.cmp-handle span{width:40px;height:40px;font-size:14px}}
 
+
+/* ---------- PRICING ---------- */
+.price{display:flex;align-items:baseline;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
+.price>b{font:800 40px var(--sans);letter-spacing:-.02em;color:var(--ink)}
+.price>b small{font:600 15px var(--body);color:var(--dim);margin-right:4px}
+.price>span{color:var(--dim);font-size:14px}
+.plan ul{list-style:none;margin:8px 0 26px}
+.pr-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:46px}
+.pr-card,.cc{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column}
+.pr-card .k{font:600 12px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--dim)}
+.pr-card h3{font-size:28px;margin-top:8px}
+.pr-card p{color:var(--soft);margin:4px 0 22px}
+.pr-card .btn{margin-top:auto;align-self:flex-start}
+.pr-card.hot,.cc.hot{border-color:var(--accent);box-shadow:0 0 0 1px rgba(251,64,1,.25),0 24px 70px rgba(251,64,1,.10);background:linear-gradient(180deg,rgba(251,64,1,.07),var(--panel) 50%)}
+.pr-card.hot .k{color:var(--accent)}
+.pr-h{font-size:26px;margin:0 0 18px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pr-h span{font:500 15px var(--body);color:var(--dim)}
+.care{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.cc>b{font:700 20px var(--sans)}
+.cc ul{list-style:none;margin-top:10px}
+.cc li,.plan li{padding:9px 0;border-top:1px solid var(--line);color:var(--soft);font-size:14.5px;display:flex;gap:10px;align-items:flex-start}
+.plan.pro li::before{background:none}
+.cc li::before,.plan li::before{content:"✓";color:var(--accent);font-weight:800;font-size:13px;margin-top:1px;background:none;width:auto;height:auto}
+.cc .tag{position:absolute;top:-13px;right:20px;background:var(--accent);color:#141313;font:700 11.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:6px 11px;border-radius:30px}
+.pr-note{color:var(--dim);font-size:14px;margin:14px 0 46px}
+.addons{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;border-top:1px solid var(--line);margin-bottom:40px}
+.addons div{display:flex;justify-content:space-between;gap:16px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:15px}
+.addons span{color:var(--soft)}.addons i{font-style:normal;color:var(--dim);font-size:13px}
+.addons b{color:var(--ink);white-space:nowrap}
+.terms{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.terms div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--panel)}
+.terms b{display:block;font:700 16px var(--sans);margin-bottom:4px}.terms span{color:var(--soft);font-size:14px}
+@media(max-width:860px){.pr-grid,.care,.addons{grid-template-columns:1fr}.terms{grid-template-columns:1fr 1fr}}
+
 /* ---------- SERVICES ---------- */
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:28px;transition:transform .16s ease,border-color .18s,background .18s}
@@ -567,7 +602,7 @@ body.bopen{overflow:hidden}
 .vx .veil{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,24,40,.66) 0%,rgba(11,24,40,.74) 55%,rgba(11,24,40,.86) 100%),radial-gradient(130% 95% at 72% 8%,rgba(194,59,44,.12),transparent 52%)}
 .vx .in{position:relative;z-index:2}
 .vx .top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 48px;align-items:end}
-.vx h4{font:800 60px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;text-wrap:balance;margin:0}
+.vx .h4{font:800 60px/1.02 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;text-wrap:balance;margin:0}
 .vx .lede{font-size:19px;margin-top:16px;color:#fff}
 .vx .brand{display:block;width:300px;height:auto;margin-bottom:18px;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 6px rgba(255,255,255,.35))}
 .vx .phone{font:800 38px/1 "Barlow Condensed",sans-serif;white-space:nowrap;margin-bottom:12px;display:block}
@@ -636,11 +671,11 @@ footer .fsoc svg{width:18px;height:18px}
 
 <header id="hdr">
   <div class="wrap">
-    <a class="logo" href="#top" aria-label="Workhorse Digital Co. home"><img src="assets/workhorse-logo.png" width="172" height="40" alt="Workhorse Digital Co."></a>
+    <a class="logo" href="#top" aria-label="Workhorse Digital Co. home"><img src="assets/workhorse-logo.png" width="172" height="40" alt="Workhorse Digital Co." fetchpriority="high"></a>
     <nav class="links" aria-label="Primary">
       <a href="#how">How it works</a>
       <a href="#styles">Styles</a>
-      <a href="#plans">Plans</a>
+      <a href="#prices">Pricing</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
       <a href="#contact">Contact</a>
@@ -656,7 +691,7 @@ footer .fsoc svg{width:18px;height:18px}
   <button class="close" id="mobClose" aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:22px;height:22px"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <a href="#how">How it works</a>
       <a href="#styles">Styles</a>
-  <a href="#plans">Plans</a>
+  <a href="#prices">Pricing</a>
       <a href="#services">Services</a>
   <a href="#work">Work</a>
   <a href="#contact">Contact</a>
@@ -674,8 +709,8 @@ footer .fsoc svg{width:18px;height:18px}
       <h1>Websites that <span class="grad">don't look like<br>everyone else's.</span></h1>
       <p class="lead">Workhorse is an independent digital studio building custom, high-end sites for businesses that refuse to blend in. No templates, no sameness — classic, sporty, high-tech, luxe, whatever the brand calls for. Built right, launched fast.</p>
       <div class="cta">
-        <a class="btn btn-primary" href="#build" data-build>Start a project</a>
-        <a class="btn btn-ghost" href="#styles">See the range</a>
+        <a class="btn btn-primary" href="#styles">See the range</a>
+        <a class="btn btn-ghost" href="#prices">See pricing</a>
       </div>
       <div class="stats">
         <div class="s"><b>100%</b><span>custom-built</span></div>
@@ -843,15 +878,15 @@ footer .fsoc svg{width:18px;height:18px}
       <div class="kit-tabs" role="tablist" aria-label="What a Signature site can do">
         <button role="tab" aria-selected="true" data-k="quote"><b>Instant quote calculator</b><span>Visitors price their job in seconds, so you get leads that are ready to buy.</span></button>
         <button role="tab" aria-selected="false" data-k="book"><b>Online booking</b><span>Customers pick a time themselves. No phone tag, no missed jobs.</span></button>
-        <button role="tab" aria-selected="false" data-k="alert"><b>Instant lead alerts</b><span>Your phone buzzes the second someone requests a quote or books.</span></button>
+        <button role="tab" aria-selected="false" data-k="alert"><b>Instant lead alerts</b><span>Your phone pings the second someone requests a quote or books.</span></button>
         <button role="tab" aria-selected="false" data-k="ba"><b>Before &amp; after proof</b><span>Drag-to-reveal results that sell your work better than any paragraph.</span></button>
-        <button role="tab" aria-selected="false" data-k="report"><b>Monthly results report</b><span>See visits, quote requests and bookings, and what your site brought in.</span></button>
+        <button role="tab" aria-selected="false" data-k="report"><b>Monthly results report</b><span>See visits, calls, quote requests and bookings every month.</span></button>
       </div>
       <div class="kit-stage">
         <span class="kit-live"><i></i>Live demo · try it</span>
         <!-- QUOTE -->
         <div class="kp on" data-p="quote">
-          <div class="kh"><small>APEX Detail Co.</small><h4>Get your price in 10 seconds</h4></div>
+          <div class="kh"><small>APEX Detail Co.</small><h3>Get your price in 10 seconds</h3></div>
           <div class="kl">Vehicle</div><div class="kseg" data-g="veh"><button class="on" data-v="0">Sedan</button><button data-v="40">SUV</button><button data-v="70">Truck</button></div>
           <div class="kl">Package</div><div class="kseg" data-g="pkg"><button data-v="149">Express</button><button class="on" data-v="299">Signature</button><button data-v="899">Ceramic</button></div>
           <div class="kl">Add-ons</div><div class="kchk"><label><input type="checkbox" data-v="45">Pet hair removal +$45</label><label><input type="checkbox" data-v="60">Headlight restore +$60</label></div>
@@ -861,7 +896,7 @@ footer .fsoc svg{width:18px;height:18px}
         </div>
         <!-- BOOK -->
         <div class="kp" data-p="book">
-          <div class="kh"><small>APEX Detail Co.</small><h4>Pick a day and time</h4></div>
+          <div class="kh"><small>APEX Detail Co.</small><h3>Pick a day and time</h3></div>
           <div class="kdays" id="kDays"></div>
           <div class="kslots" id="kSlots"></div>
           <button class="kbtn" id="kBookBtn" disabled>Choose a time</button>
@@ -874,7 +909,7 @@ footer .fsoc svg{width:18px;height:18px}
         </div>
         <!-- BEFORE/AFTER -->
         <div class="kp" data-p="ba">
-          <div class="kh"><small>APEX Detail Co.</small><h4>Paint correction: drag to compare</h4></div>
+          <div class="kh"><small>APEX Detail Co.</small><h3>Paint correction: drag to compare</h3></div>
           <div class="kba" id="kBA">
             <div class="kba-img after"><svg viewBox="0 0 820 300"><use href="#sgP" fill="url(#kaG)"/><path d="M318 104 C350 90 420 86 480 90 L540 96 C575 104 600 120 620 138 L300 146Z" fill="url(#sgG)"/><circle cx="205" cy="232" r="46" fill="url(#sgR)"/><circle cx="640" cy="232" r="46" fill="url(#sgR)"/></svg><em>After</em></div>
             <div class="kba-img before" id="kBefore"><svg viewBox="0 0 820 300"><use href="#sgP" fill="#4b4f55"/><path d="M318 104 C350 90 420 86 480 90 L540 96 C575 104 600 120 620 138 L300 146Z" fill="#6b7178"/><g stroke="#8b8f94" stroke-width="1.4" opacity=".7"><path d="M120 190l60-8M210 176l40 10M330 160l70-6M420 168l60 12M520 150l50 4M600 172l70-10M150 205l90 2M480 196l120-4"/></g><circle cx="205" cy="232" r="46" fill="#2a2c30"/><circle cx="640" cy="232" r="46" fill="#2a2c30"/></svg><em>Before</em></div>
@@ -883,8 +918,8 @@ footer .fsoc svg{width:18px;height:18px}
         </div>
         <!-- REPORT -->
         <div class="kp" data-p="report">
-          <div class="kh"><small>Your site · last 30 days <i class="ksample">Sample data</i></small><h4>What your site did this month</h4></div>
-          <div class="kkpi"><div><b data-n="1284">0</b><span>Visitors</span></div><div><b data-n="63">0</b><span>Quote requests</span></div><div><b data-n="27">0</b><span>Bookings</span></div><div><b data-n="8070" data-p="$">$0</b><span>Booked revenue</span></div></div>
+          <div class="kh"><small>Your site · last 30 days <i class="ksample">Sample data</i></small><h3>What your site did this month</h3></div>
+          <div class="kkpi"><div><b data-n="1284">0</b><span>Visitors</span></div><div><b data-n="63">0</b><span>Quote requests</span></div><div><b data-n="27">0</b><span>Bookings</span></div><div><b data-n="41">0</b><span>Calls from the site</span></div></div>
           <div class="kbars" id="kBars"></div>
           <div class="kl" style="margin-top:6px">Bookings per week</div>
         </div>
@@ -903,9 +938,9 @@ footer .fsoc svg{width:18px;height:18px}
       <div class="cr2" role="row"><span role="rowheader">Design</span><span role="cell">Your picks on one of our proven styles</span><span role="cell" class="hi">Designed from scratch, one-of-one</span></div>
       <div class="cr2" role="row"><span role="rowheader">Your logo &amp; colors</span><span role="cell">Dropped in from the studio</span><span role="cell" class="hi">Refined into a full brand look</span></div>
       <div class="cr2" role="row"><span role="rowheader">Lead capture</span><span role="cell">Contact form</span><span role="cell" class="hi">Quote calculators, smart forms, booking</span></div>
-      <div class="cr2" role="row"><span role="rowheader">Lead alerts</span><span role="cell">Email</span><span role="cell" class="hi yes">✓ Instant alerts to your phone</span></div>
+      <div class="cr2" role="row"><span role="rowheader">Lead alerts</span><span role="cell">Email</span><span role="cell" class="hi yes">✓ Instant email + phone notifications</span></div>
       <div class="cr2" role="row"><span role="rowheader">Results reporting</span><span role="cell" class="no">—</span><span role="cell" class="hi yes">✓ Monthly report</span></div>
-      <div class="cr2" role="row"><span role="rowheader">Pages for Google</span><span role="cell">One page</span><span role="cell" class="hi">Pages for each service you offer</span></div>
+      <div class="cr2" role="row"><span role="rowheader">Pages for Google</span><span role="cell">Up to 4 pages</span><span role="cell" class="hi">Pages for each service you offer</span></div>
       <div class="cr2" role="row"><span role="rowheader">Motion &amp; animation</span><span role="cell">Clean, light transitions</span><span role="cell" class="hi">Custom motion, scroll effects, interactions</span></div>
       <div class="cr2" role="row"><span role="rowheader">Video hero</span><span role="cell" class="no">—</span><span role="cell" class="hi yes">✓ Included</span></div>
       <div class="cr2" role="row"><span role="rowheader">Custom graphics &amp; details</span><span role="cell" class="no">—</span><span role="cell" class="hi yes">✓ Hand-made touches</span></div>
@@ -915,18 +950,64 @@ footer .fsoc svg{width:18px;height:18px}
       <div class="cr2" role="row"><span role="rowheader">Support</span><span role="cell">Standard</span><span role="cell" class="hi">Priority</span></div>
     </div>
 
-    <div class="plans">
+    <div class="plans" id="prices">
       <div class="plan">
         <span class="k">Starter</span><h3>Studio Launch</h3>
+        <div class="price"><b>$500</b><span>one-time · or 2 × $250</span></div>
         <p>Pick a style, make it yours, and go live fast.</p>
+        <ul><li>Up to 4 pages from your studio design</li><li>Your logo, fonts and colors</li><li>Contact form + click-to-call</li><li>Google Business Profile setup</li><li>1 round of changes · live in about 7 days</li></ul>
         <a class="btn btn-ghost" href="#build" data-build>Design your site →</a>
       </div>
       <div class="plan pro">
         <span class="tag">Most impact</span>
         <span class="k">Premium</span><h3>Signature Custom</h3>
+        <div class="price"><b><small>from</small> $1,500</b><span>one-time · or 3 × $500</span></div>
         <p>A one-of-one site built around your brand, start to finish.</p>
+        <ul><li>Designed from scratch, up to 6 pages</li><li>1 Signature tool included: quote calculator or booking</li><li>Instant lead notifications</li><li>Strategy call + copywriting</li><li>Video hero, custom motion, before/after gallery</li><li>3 rounds of changes · live in about 3–4 weeks</li></ul>
         <a class="btn btn-primary" href="mailto:workhorsedigitalco@gmail.com?subject=Signature%20Custom%20site%20inquiry">Book a strategy call →</a>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="band" id="pricing">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">Monthly plans &amp; add-ons</span>
+      <h2>Keep it running. Keep it growing.</h2>
+      <p>After launch, pick a monthly plan so your site stays fast, secure and up to date, with add-ons whenever you need more. Your domain and content are always in your name.</p>
+    </div>
+
+    <h3 class="pr-h">Monthly plans <span>Pay yearly, get 2 months free</span></h3>
+    <div class="care">
+      <div class="cc"><b>Care</b><div class="price"><b>$49</b><span>/mo</span></div><ul><li>Hosting, SSL and domain renewal handled</li><li>Backups and uptime checks</li><li>Monthly contact-form test</li><li>1 small edit a month</li></ul></div>
+      <div class="cc hot"><span class="tag">Most popular</span><b>Growth</b><div class="price"><b>$129</b><span>/mo</span></div><ul><li>Everything in Care</li><li>1 hour of edits a month</li><li>Google Business Profile upkeep, 2 posts a month</li><li>Monthly results report</li></ul></div>
+      <div class="cc"><b>Partner</b><div class="price"><b>$249</b><span>/mo</span></div><ul><li>Everything in Growth</li><li>3 hours of edits a month</li><li>4 social graphics a month</li><li>Review-reply drafts</li><li>Priority reply within 24 hours</li></ul></div>
+    </div>
+    <p class="pr-note">A plan is required for sites we host. Pay yearly and get 2 months free. Cancel monthly plans with 30 days' notice.</p>
+
+    <h3 class="pr-h">Add-ons</h3>
+    <div class="addons">
+      <div><span>Extra page</span><b>$125</b></div>
+      <div><span>Quote calculator or online booking <i>(included with Signature)</i></span><b>$295</b></div>
+      <div><span>Before &amp; after gallery</span><b>$125</b></div>
+      <div><span>Instant lead notifications (email + phone)</span><b>$95</b></div>
+      <div><span>Bilingual version (English + Spanish)</span><b>$295</b></div>
+      <div><span>Copywriting for all pages <i>(included with Signature)</i></span><b>$195</b></div>
+      <div><span>Simple logo design</span><b>$195</b></div>
+      <div><span>Ad kit: short video ad, 3 social graphics, flyer</span><b>$395</b></div>
+      <div><span>Business email setup</span><b>$75</b></div>
+      <div><span>Online store (Shopify or Square)</span><b>Custom quote</b></div>
+      <div><span>Rush launch (half the time)</span><b>+30%</b></div>
+      <div><span>Extra work beyond your plan</span><b>$60/hr</b></div>
+    </div>
+
+    <div class="terms">
+      <div><b>50 / 50</b><span>Half to start, half at launch.</span></div>
+      <div><b>You own it</b><span>Domain in your business's name. Content and photos are yours.</span></div>
+      <div><b>No surprises</b><span>Every extra is quoted before work starts.</span></div>
+      <div><b>Founding clients</b><span>First 3 clients get their 1st month of Growth free for a review and portfolio permission.</span></div>
     </div>
   </div>
 </section>
@@ -990,7 +1071,7 @@ footer .fsoc svg{width:18px;height:18px}
             <div class="veil"></div>
             <div class="in">
               <div class="top">
-                <div><h4>Box truck delivery with a liftgate. No loading dock needed.</h4><p class="lede">Viamax Logistics runs a 26 ft liftgate box truck from Florida up the East Coast through the DMV, the Tri-State area and New England. Pallets, furniture, appliances and job-site materials, picked up and set on the ground right where you need them.</p></div>
+                <div><div class="h4">Box truck delivery with a liftgate. No loading dock needed.</div><p class="lede">Viamax Logistics runs a 26 ft liftgate box truck from Florida up the East Coast through the DMV, the Tri-State area and New England. Pallets, furniture, appliances and job-site materials, picked up and set on the ground right where you need them.</p></div>
                 <div><img class="brand" src="assets/viamax-logo.png" width="700" height="606" alt=""><span class="phone"><small>Call or text for a same-day quote</small>(239) 306-4866</span><div class="ctas"><span class="b w">Request a quote</span><span class="b o">What we haul</span></div></div>
               </div>
               <p class="hours">Book anytime, 24/7. Pickups and deliveries by appointment. USDOT 4466347 · MC-1762104</p>
@@ -1286,7 +1367,7 @@ document.querySelectorAll('.vx').forEach(v=>{
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
   dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);$('bLogo').files=dt.files;$('bLogo').dispatchEvent(new Event('change'))}});
   $('bToSig').addEventListener('click',e=>{e.preventDefault();close();document.getElementById('plans').scrollIntoView({behavior:'smooth'})});
-  function open(k){if(k&&P[k]){st={...st,...P[k],style:k};if(k==='shop'&&!st.secs.includes('shop'))st.secs=[...st.secs,'shop']}M.classList.add('open');document.body.classList.add('bopen');go(1);sync();$('bClose').focus()}
+  function open(k){if(!document.getElementById('studioFonts')){const l=document.createElement('link');l.id='studioFonts';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600&family=Bebas+Neue&family=Poppins:wght@400;600;800&family=DM+Serif+Display&display=swap';document.head.appendChild(l)}if(k&&P[k]){st={...st,...P[k],style:k};if(k==='shop'&&!st.secs.includes('shop'))st.secs=[...st.secs,'shop']}M.classList.add('open');document.body.classList.add('bopen');go(1);sync();$('bClose').focus()}
   function close(){M.classList.remove('open');document.body.classList.remove('bopen');if(location.hash==='#build')history.replaceState(null,'',location.pathname)}
   document.querySelectorAll('[data-build]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();let k=null;if(a.hasAttribute('data-from-range')){const on=document.querySelector('.sw-tab[aria-selected="true"]');k=on&&on.dataset.style}open(k)}));
   $('bClose').onclick=close;M.addEventListener('click',e=>{if(e.target===M)close()});addEventListener('keydown',e=>{if(e.key==='Escape'&&M.classList.contains('open'))close()});
