@@ -1190,7 +1190,7 @@ footer .fsoc svg{width:18px;height:18px}
       <div class="bgrp"><label for="fT">Type of business</label><input type="text" id="fT" placeholder="e.g. trucking, salon, apparel"></div>
       <div class="bgrp"><label for="fNo">Anything else?</label><textarea id="fNo" placeholder="Pages you need, your current site, timeline…"></textarea></div>
       <div class="bgrp"><label class="upsell"><input type="checkbox" id="fSig"><span><b>I'm interested in Signature Custom</b><small>Tell me about a one-of-one build too.</small></span></label></div>
-      <p class="s" id="bAttach" hidden>📎 Attach your logo file to the email that opens so we have it in full quality.</p>
+      <p class="s" id="bAttach">📎 Have a logo or photos of your work? Attach them to the email that opens. No logo yet? No problem, we can sort that out together.</p>
       </form>
       <div class="bdone" id="bDone" hidden><h4>Almost there 🎉</h4><p class="s">Your email app opened with your full design as a brief. Hit send and I'll take it from there.</p></div>
     </div>
@@ -1346,7 +1346,7 @@ document.querySelectorAll('.vx').forEach(v=>{
   $('bBack').onclick=()=>go(step-1);
   $('bNext').onclick=()=>{if(step<3)return go(step+1);const f=$('bForm');if(!f.reportValidity())return;
     const v=id=>$(id).value.trim();
-    const body=[`NEW DESIGN REQUEST — Workhorse Digital Co.`,``,`Name: ${v('fN')}`,`Email: ${v('fE')}`,`Phone: ${v('fP')||'-'}`,`Business type: ${v('fT')||'-'}`,``,`— DESIGN —`,`Business name: ${st.name||'-'}`,`Headline: ${st.tag||'-'}`,`Starting style: ${P[st.style].n}`,`Headline font: ${st.hf}`,`Body font: ${st.bf}`,`Accent/buttons: ${st.acc}`,`Text: ${st.ink}`,`Page background: ${st.bg}`,`Section background: ${st.sec}`,`Borders: ${st.line}`,`Button shape: ${({'0':'Square','8px':'Rounded','40px':'Pill'})[st.r]||st.r}`,`Sections: ${st.secs.join(', ')}`,`Logo: ${st.logo?'uploaded (attached to this email)':'none yet'}`,`Logo colors: ${st.pal?st.pal.join(', '):'-'}`,`Interested in Signature Custom: ${$('fSig').checked?'YES':'no'}`,``,`Notes: ${v('fNo')||'-'}`].join('\n');
+    const body=[`NEW DESIGN REQUEST — Workhorse Digital Co.`,``,`Name: ${v('fN')}`,`Email: ${v('fE')}`,`Phone: ${v('fP')||'-'}`,`Business type: ${v('fT')||'-'}`,``,`— DESIGN —`,`Business name: ${st.name||'-'}`,`Headline: ${st.tag||'-'}`,`Starting style: ${P[st.style].n}`,`Headline font: ${st.hf}`,`Body font: ${st.bf}`,`Accent/buttons: ${st.acc}`,`Text: ${st.ink}`,`Page background: ${st.bg}`,`Section background: ${st.sec}`,`Borders: ${st.line}`,`Button shape: ${({'0':'Square','8px':'Rounded','40px':'Pill'})[st.r]||st.r}`,`Sections: ${st.secs.join(', ')}`,`Logo: ${st.logo?'added in the studio, attaching file: '+(st.logoName||'logo'):'none yet'}`,`Logo colors: ${st.pal?st.pal.join(', '):'-'}`,`Interested in Signature Custom: ${$('fSig').checked?'YES':'no'}`,``,`Notes: ${v('fNo')||'-'}`].join('\n');
     location.href='mailto:workhorsedigitalco@gmail.com?subject='+encodeURIComponent('Design request: '+(st.name||v('fN')))+'&body='+encodeURIComponent(body);
     f.hidden=true;$('bAttach').hidden=true;$('bDone').hidden=false;$('bNext').hidden=true};
 
@@ -1382,10 +1382,10 @@ document.querySelectorAll('.vx').forEach(v=>{
       st.logo=rd.result;st.pal=r.pal;st.theme=r.theme;$('bLogoImg').src=rd.result;
       document.querySelector('.dz-empty').hidden=true;document.querySelector('.dz-full').hidden=false;
       $('bPalChips').innerHTML=r.pal.map(c=>`<i style="background:${c}" title="${c}"></i>`).join('');$('bLogoPal').hidden=!r.theme;
-      $('bLogoMsg').textContent=r.theme?'Brand colors applied':'Logo added';$('bAttach').hidden=false;
+      $('bLogoMsg').textContent=r.theme?'Brand colors applied':'Logo added';st.logoName=f.name;$('bAttach').innerHTML='📎 <b>Last step:</b> your logo is in your preview, but email can\'t carry it over on its own. Attach the same file (<b>'+f.name.replace(/[<>&]/g,'')+'</b>) to the email that opens, plus any photos of your work.';
       if(r.theme)applyPal();else render()};img.src=rd.result};rd.readAsDataURL(f)});
   $('bLogoX').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();st.logo=null;st.pal=null;st.theme=null;$('bLogo').value='';
-    document.querySelector('.dz-empty').hidden=false;document.querySelector('.dz-full').hidden=true;$('bLogoPal').hidden=true;$('bAttach').hidden=true;render()});
+    document.querySelector('.dz-empty').hidden=false;document.querySelector('.dz-full').hidden=true;$('bLogoPal').hidden=true;st.logoName=null;$('bAttach').innerHTML='📎 Have a logo or photos of your work? Attach them to the email that opens. No logo yet? No problem, we can sort that out together.';render()});
   $('bUsePal').addEventListener('click',applyPal);
   const dz=$('bDrop');['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
   ['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
