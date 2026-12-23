@@ -1522,5 +1522,6 @@ tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.style)));
   size();tick();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{cancelAnimationFrame(raf);size();tick();},180);});
 })();
 </script>
+<script>/* jump to offer from /claim and in-app browsers that ignore #hash */(function(){var want=location.hash==='#offer'||/[?&]offer\b/.test(location.search);if(!want)return;try{history.scrollRestoration='manual'}catch(e){}function go(){var el=document.getElementById('offer');if(!el)return;var y=el.getBoundingClientRect().top+window.pageYOffset-(parseInt(getComputedStyle(document.documentElement).scrollPaddingTop)||0);window.scrollTo(0,y)}if(document.readyState==='complete'){go();setTimeout(go,350)}else{window.addEventListener('load',function(){go();setTimeout(go,350);setTimeout(go,900)})}document.fonts&&document.fonts.ready.then(go)})();</script>
 </body>
 </html>
