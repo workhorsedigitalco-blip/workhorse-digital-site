@@ -1742,7 +1742,7 @@ if(!only&&(q.get('order')||'price')==='price'){
  if(P&&K&&H){
   K.parentNode.insertBefore(P,K);
   var pl=document.querySelector('.lab-pricelink'); if(pl)K.parentNode.insertBefore(pl,K);
-  var n=document.createElement('div');n.className='lab-heads';n.innerHTML='<span>👇</span><span><b>Plans first.</b> Right below them, try a live demo of what a Signature site can do.</span>';H.parentNode.insertBefore(n,H.nextSibling);
+  var n=document.createElement('div');n.className='lab-heads';n.innerHTML='<span>👇</span><span>Try the <b>live demo</b> below to see what Signature adds.</span>';H.parentNode.insertBefore(n,H.nextSibling);
   var dh=document.createElement('div');dh.className='lab-dh';dh.id='sig-demo';dh.innerHTML='<small>Live demo</small><h3>What Signature adds</h3><p>Tap through the tools on an example client site. This is what turns visitors into booked jobs.</p>';K.parentNode.insertBefore(dh,K);
   var sc=P.querySelector('.plan.pro');if(sc){var a=document.createElement('a');a.className='lab-see';a.href='#sig-demo';a.textContent='See what Signature can do ↓';sc.appendChild(a)}
  }
