@@ -809,6 +809,22 @@ details.lab-more .ctable{margin-bottom:0}
 .lab-see{display:block;text-align:center;margin-top:12px;font-weight:700;color:var(--accent);text-decoration:none;font-size:14.5px}
 
 .cmpOn #plans .lab-wrap,.cmpOn .kit-note{display:none!important}body:not(.cmpOn) #cmp{display:none}.pricingOnly #cmp{display:none!important}
+
+/* about */
+#about .ab-grid{display:grid;grid-template-columns:minmax(260px,400px) 1fr;gap:clamp(28px,5vw,60px);align-items:center;max-width:1040px;margin:0 auto}
+#about .ab-photo{margin:0;position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 0 0 1px rgba(251,64,1,.35),0 0 60px rgba(251,64,1,.22),0 30px 70px rgba(0,0,0,.55)}
+#about .ab-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+#about .ab-copy p{color:var(--soft);font-size:16.5px;line-height:1.65;margin:0 0 14px}
+#about .ab-copy p.ab-lead{color:var(--ink);font-size:19px;line-height:1.5;font-weight:600}
+#about .ab-copy a:not(.btn){color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+#about .ab-es{margin:18px 0;padding:14px 16px;border-left:3px solid var(--accent);background:rgba(251,64,1,.07);border-radius:0 12px 12px 0;color:var(--ink);font-size:15.5px;line-height:1.55}
+#about .ab-pills{list-style:none;padding:0;margin:0 0 20px;display:flex;flex-wrap:wrap;gap:8px}
+#about .ab-pills li{border:1px solid var(--line);border-radius:99px;padding:7px 12px;font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+#about .ab-sign{display:flex;flex-direction:column;margin-bottom:20px}
+#about .ab-name{font:800 30px 'Barlow Condensed',var(--sans);letter-spacing:.02em;color:var(--ink)}
+#about .ab-role{font-size:13.5px;color:var(--soft)}
+#about .ab-cta{display:flex;gap:10px;flex-wrap:wrap}#about .ab-cta .btn{white-space:nowrap}
+@media(max-width:820px){#about .ab-grid{grid-template-columns:1fr}#about .ab-photo{max-width:360px;margin:0 auto;width:100%}#about .ab-cta .btn{flex:1;justify-content:center}}
 </style>
 <script>(function(){var c=(new URLSearchParams(location.search).get('ch')||'');document.documentElement.classList.add('chx');window.__ch=c;})();</script>
 </head>
@@ -823,6 +839,7 @@ details.lab-more .ctable{margin-bottom:0}
       <a href="#prices">Pricing</a>
       <a href="#services">Services</a>
       <a href="#work">Work</a>
+      <a href="#about">About</a>
       <a href="#contact">Contact</a>
     </nav>
     <div class="navcta">
@@ -839,6 +856,7 @@ details.lab-more .ctable{margin-bottom:0}
   <a href="#prices">Pricing</a>
       <a href="#services">Services</a>
   <a href="#work">Work</a>
+  <a href="#about">About</a>
   <a href="#contact">Contact</a>
   <a class="btn btn-primary" href="#build" data-build style="font-size:18px">Start a project</a>
 </div>
@@ -1496,6 +1514,29 @@ details.lab-more .ctable{margin-bottom:0}
 </section>
 
 <!-- CTA -->
+<!-- ABOUT -->
+<section class="band" id="about">
+  <div class="wrap">
+    <div class="shead">
+      <span class="kick">Meet Marcos</span>
+      <h2>Born in Boston. Building for the <span style="color:var(--accent)">Merrimack Valley.</span></h2>
+    </div>
+    <div class="ab-grid">
+      <figure class="ab-photo"><img src="assets/marcos.jpg" alt="Marcos Guerrero, founder of Workhorse Digital Co." width="800" height="1000" loading="lazy"></figure>
+      <div class="ab-copy">
+        <p class="ab-lead">I'm Marcos Guerrero, the guy behind Workhorse. Boston born, Dominican roots, building sites for businesses across Boston and the Merrimack Valley.</p>
+        <p>Workhorse started with family. My dad was launching his own companies and needed websites that looked as serious as the work they do, so I built them, starting with <a href="https://viamaxlogistics.com" target="_blank" rel="noopener">Viamax Logistics</a>. Then other business owners started asking who made them.</p>
+        <p>The name is how I work. I show up, I do the heavy lifting, and I don't disappear after launch. When you hire Workhorse, you work with me directly: no middleman, no ticket system.</p>
+        <p>Off the clock, I'm a husband and a dad of two little ones, so I get busy schedules and I respect your time. I also produce music, and that same ear for rhythm and detail goes into every site I build.</p>
+        <div class="ab-es"><b>¿Prefieres en español?</b> Hablo español con fluidez. Desde la primera llamada hasta el texto de tu sitio, lo hacemos todo en español.</div>
+        <ul class="ab-pills"><li>Boston born</li><li>Dominican roots</li><li>Se habla español</li><li>You work with me directly</li></ul>
+        <div class="ab-sign"><span class="ab-name">— Marcos Guerrero</span><span class="ab-role">Founder, Workhorse Digital Co.</span></div>
+        <div class="ab-cta"><a class="btn btn-primary" href="#build" data-build>Design your site →</a><a class="btn btn-ghost" href="mailto:workhorsedigitalco@gmail.com?subject=Hi%20Marcos">Email me</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="band" id="offer" style="padding-bottom:0">
   <div class="wrap">
     <div class="offer">
