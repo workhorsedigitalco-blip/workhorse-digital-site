@@ -1582,7 +1582,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.style)));
     if(form.email_address_check.value){el.classList.add('done');return}
     if(!NLP_ACTION){el.classList.add('done');return}
     var fd=new FormData(form);fd.set('email_address_check','');fd.set('locale','en');
-    fetch(NLP_ACTION,{method:'POST',body:fd,mode:'no-cors'}).catch(function(){}).finally(function(){el.classList.add('done');mark('joined')});
+    var btn=form.querySelector('button.go');btn.disabled=true;btn.textContent='Sending…';fetch(NLP_ACTION+'?isAjax=1',{method:'POST',body:fd}).then(function(r){return r.json()}).then(function(j){if(j&&j.success){el.classList.add('done');mark('joined')}else{throw 0}}).catch(function(){btn.disabled=false;btn.innerHTML='Send my claim link &rarr;';em.style.borderColor='#e5484d';em.value='';em.placeholder='Something went wrong. Try again?'});
   });
   if(preview){setTimeout(open,600);return}
   var s=seen(); if(s==='joined'||(s&&Date.now()-Number(s)<7*864e5))return;
