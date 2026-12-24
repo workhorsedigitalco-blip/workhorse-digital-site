@@ -1551,21 +1551,21 @@ tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.style)));
     <button class="x" type="button" aria-label="Close" data-nlp-close>&times;</button>
     <div class="kick">Launch offer</div>
     <h3 id="nlpT">See your new website <em>before you spend a dollar.</em></h3>
-    <p class="lead">Join the list and we'll send your claim link, plus one short tip a month to help your site bring in more calls.</p>
+    <p class="lead">Join the list to claim it, plus one short tip a month to help your site bring in more calls.</p>
     <ul><li>10% off your first build, guaranteed</li><li>A free homepage preview (10 a month, first come, first served)</li></ul>
     <form id="nlpForm" novalidate>
       <input type="email" name="EMAIL" id="nlpEmail" placeholder="you@yourbusiness.com" autocomplete="email" required aria-label="Email address">
       <input class="hp" type="text" name="email_address_check" tabindex="-1" autocomplete="off" aria-hidden="true">
       <button class="go" type="submit">Send my claim link &rarr;</button>
     </form>
-    <div class="ok"><h3 style="font-size:23px">You're in. <em>Check your inbox.</em></h3><p>Your claim link is on the way. Can't wait? <a href="#studio" data-nlp-close style="color:var(--accent,#fb4001)">Design your site now</a>.</p></div>
+    <div class="ok"><h3 style="font-size:23px">Almost there. <em>Check your inbox.</em></h3><p>Tap the confirm button in our email and it takes you straight to your offer. Can't wait? <a href="#studio" data-nlp-close style="color:var(--accent,#fb4001)">Design your site now</a>.</p></div>
     <p class="fine">No spam. Unsubscribe anytime. See our <a href="privacy.html">Privacy Policy</a>.</p>
   </div>
 </div>
 <script>
 /* Newsletter popup: stays off until NLP_ACTION (Brevo form URL) is set. Preview with ?popup=preview */
 (function(){
-  var NLP_ACTION='';
+  var NLP_ACTION='https://a65fc7d0.sibforms.com/serve/MUIFAIbGwbc8QqeRjaLDecOskSS_Y_DyeW3bpSrM9QF9C9HomJWthfOipre6OlgINYzsmy3rrL1f-w52gwlOIuNcHNkeWJLBIl7Tn5TQ_HrQLZmQ99Yi-01_zxY9tivck46H1LNPzyvuSDGnB-tTE-DJ1BmXzl1NQt9rAuadHkp4nzNvvAUKP1EA7QX6syMu7fnvTIIVIMBTwGKm-Q==';
   var preview=/[?&]popup=preview/.test(location.search);
   if(!NLP_ACTION && !preview) return;
   var el=document.getElementById('nlp'),form=document.getElementById('nlpForm'),KEY='wh_nlp_seen';
@@ -1581,7 +1581,7 @@ tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.style)));
     if(!em.value||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em.value)){em.focus();em.style.borderColor='#e5484d';return}
     if(form.email_address_check.value){el.classList.add('done');return}
     if(!NLP_ACTION){el.classList.add('done');return}
-    var fd=new FormData(form);fd.delete('email_address_check');
+    var fd=new FormData(form);fd.set('email_address_check','');fd.set('locale','en');
     fetch(NLP_ACTION,{method:'POST',body:fd,mode:'no-cors'}).catch(function(){}).finally(function(){el.classList.add('done');mark('joined')});
   });
   if(preview){setTimeout(open,600);return}
