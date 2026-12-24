@@ -786,7 +786,14 @@ details.lab-more .ctable{margin-bottom:0}
 .lab-bar a.on{background:var(--accent);border-color:var(--accent);color:#141313}
 .lab-bar .sep{width:1px;height:20px;background:#3a3838;margin:0 4px}
 body{padding-bottom:84px}
+/* chapter number variants */
+.chGlow section.band .shead::before{font-size:clamp(72px,12vw,120px);-webkit-text-stroke:2px #ff5a1f;color:rgba(251,64,1,.08);text-shadow:0 0 18px rgba(251,64,1,.65),0 0 46px rgba(251,64,1,.4);margin-bottom:14px}
+.chCenter section.band .shead::before{text-align:center}
+.chCenter section.band .shead>.kick,.chCenter section.band .shead>.live-pill{display:table;margin-left:auto;margin-right:auto}
+.chCenter section.band .shead{margin-left:auto;margin-right:auto;text-align:center}
+.chCenter section.band .shead p{margin-left:auto;margin-right:auto}
 </style>
+<script>(function(){var c=(new URLSearchParams(location.search).get('ch')||'');document.documentElement.classList.add('chx');window.__ch=c;})();</script>
 </head>
 <body class="pricingOnly">
 
@@ -1664,8 +1671,8 @@ tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.style)));
 
 <script id="lab-js">
 (function(){
-var q=new URLSearchParams(location.search);var demo=(q.get('demo')||'A').toUpperCase();var pr=q.get('pricing')||'collapse';
-var only=document.body.classList.contains('pricingOnly');
+var q=new URLSearchParams(location.search);var demo=(q.get('demo')||'D').toUpperCase();var pr=q.get('pricing')||'collapse';
+var only=document.body.classList.contains('pricingOnly');var chv=q.get('ch')||'glow';if(chv.indexOf('glow')>-1)document.body.classList.add('chGlow');if(chv.indexOf('center')>-1)document.body.classList.add('chCenter');
 document.body.classList.add('demo'+demo); if(pr==='page')document.body.classList.add('priceP');
 var names={classic:'hartwellandco.com',sporty:'apexathletics.com',tech:'neuralsystems.ai',luxe:'maisonnoir.com',industrial:'ironworksco.com',playful:'poppysnacks.com',shop:'northlane.shop'};
 function chrome(url){return '<div class="lab-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">'+url+'</span><span class="tag">Demo</span></div>'}
@@ -1714,8 +1721,8 @@ var plans=document.getElementById('prices');
 if(plans){var L=document.createElement('div');L.className='lab-pricelink';L.innerHTML='<b>Full pricing, monthly plans and add-ons</b><p>Compare every plan side by side, see monthly care plans and all add-ons on one page.</p><a class="btn btn-ghost" href="lab-pricing.html?demo='+demo+'&pricing=page">See full pricing →</a>';plans.parentNode.insertBefore(L,plans.nextSibling)}
 /* switcher bar */
 var bar=document.createElement('div');bar.className='lab-bar';
-function lk(d,p,txt,on){return '<a href="'+(only?'lab.html':'')+'?demo='+d+'&pricing='+p+'" class="'+(on?'on':'')+'">'+txt+'</a>'}
-bar.innerHTML='<span>Demo:</span>'+['A','B','C','D'].map(function(x){return lk(x,pr,x,demo===x)}).join('')+'<i class="sep"></i><span>Pricing:</span>'+lk(demo,'collapse','Collapse',pr==='collapse'&&!only)+lk(demo,'page','Own page',pr==='page'||only);
+function lk(d,p,txt,on,c){return '<a href="'+(only?'lab.html':'')+'?demo='+d+'&pricing='+p+'&ch='+(c||chv)+'" class="'+(on?'on':'')+'">'+txt+'</a>'}
+bar.innerHTML='<span>Demo:</span>'+['A','B','C','D'].map(function(x){return lk(x,pr,x,demo===x)}).join('')+'<i class="sep"></i><span>Pricing:</span>'+lk(demo,'collapse','Collapse',pr==='collapse'&&!only)+lk(demo,'page','Own page',pr==='page'||only)+'<i class="sep"></i><span>Numbers:</span>'+lk(demo,pr,'Glow',chv==='glow',('glow'))+lk(demo,pr,'Center',chv==='center','center')+lk(demo,pr,'Both',chv==='glow-center','glow-center');
 document.body.appendChild(bar);
 })();
 </script>
