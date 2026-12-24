@@ -720,8 +720,99 @@ footer .fsoc svg{width:18px;height:18px}
   #net{display:none}
 }
 </style>
+
+<style id="lab-css">
+/* ---------- LAB: chapter headers + dividers ---------- */
+main,body{counter-reset:ch}
+section.band{counter-increment:ch;position:relative;border-top:1px solid var(--line)}
+section.band::before{content:"";position:absolute;top:-1px;left:50%;transform:translateX(-50%);width:min(160px,30vw);height:3px;border-radius:3px;background:var(--accent);box-shadow:0 0 18px rgba(251,64,1,.55)}
+section.band .shead{position:relative}
+section.band .shead::before{content:counter(ch,decimal-leading-zero);display:block;font:700 clamp(46px,7vw,72px)/1 var(--mono);color:transparent;-webkit-text-stroke:1.5px rgba(251,64,1,.75);letter-spacing:-.02em;margin-bottom:10px}
+section.band{padding-top:clamp(96px,12vw,150px)}
+section#offer.band::before,section#contact.band::before{width:min(90px,20vw)}
+/* ---------- LAB: demo framing ---------- */
+.lab-chrome{display:none}
+/* A: device frame + label */
+.demoA .lab-chrome{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1c1b1b;border:1px solid #333;border-bottom:0;border-radius:16px 16px 0 0;font:500 12.5px var(--mono);color:#a9a39a}
+.demoA .lab-chrome .dots{display:flex;gap:6px}.demoA .lab-chrome .dots i{width:10px;height:10px;border-radius:50%;background:#3a3838}.demoA .lab-chrome .dots i:first-child{background:#e5484d}.demoA .lab-chrome .dots i:nth-child(2){background:#f5a524}.demoA .lab-chrome .dots i:nth-child(3){background:#30a46c}
+.demoA .lab-chrome .url{flex:1;min-width:0;background:#0f0f0f;border:1px solid #2c2b2b;border-radius:8px;padding:6px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.demoA .lab-chrome .tag{flex:none;background:var(--accent);color:#141313;font:700 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:6px}
+.demoA .lab-cap{display:block}
+.demoA .kit-stage,.demoA #stage{border-radius:0 0 16px 16px}
+.demoA .kit-live{display:none}
+.lab-cap{display:none;margin:0 0 12px;font-size:14px;color:var(--soft)}
+.lab-cap b{color:var(--ink)}
+/* B: tap to open full screen */
+.demoB .lab-wrap{position:relative}
+.demoB .lab-wrap:not(.fs)>.lab-gate{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(10,10,10,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);border-radius:18px;text-align:center;padding:20px}
+.lab-gate{display:none}
+.lab-gate .in{max-width:320px}.lab-gate small{display:block;font:600 11px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lab-gate h4{font-size:21px;margin:0 0 6px}.lab-gate p{color:var(--soft);font-size:14px;margin:0 0 14px}
+.lab-gate button{background:var(--accent);color:#141313;border:0;border-radius:12px;padding:13px 20px;font-weight:700;font-size:15px;cursor:pointer}
+.demoB .lab-wrap.fs{position:fixed;inset:0;z-index:400;background:#0b0b0b;overflow:auto;padding:64px 14px 24px}
+.demoB .lab-wrap.fs .lab-exit{display:flex}
+.lab-exit{display:none;position:fixed;top:0;left:0;right:0;z-index:401;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;background:var(--accent);color:#141313;font-weight:700;font-size:14px}
+.lab-exit button{background:#141313;color:#fff;border:0;border-radius:9px;padding:8px 12px;font-weight:700;cursor:pointer}
+.demoB .kit-tabs{display:none}.demoB .lab-wrap.fs .kit-tabs{display:flex}
+.demoB .kit{grid-template-columns:1fr}
+/* C: light stage */
+.demoC .lab-stage{background:#ece8e1;border-radius:22px;padding:clamp(14px,3vw,28px);position:relative}
+.demoC .lab-stage::before{content:attr(data-label);display:block;font:700 11px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:#5f5a52;margin-bottom:12px}
+.demoC .kit-tabs button{background:#fff;border-color:#d9d3c9;color:#4b463f}.demoC .kit-tabs button b{color:#141313}.demoC .kit-tabs button[aria-selected=true]{border-color:#141313}
+.demoC .kit-live{display:none}
+/* D: labels only */
+.demoD .lab-ribbon{display:block}
+.lab-ribbon{display:none;position:absolute;top:14px;left:-38px;z-index:25;transform:rotate(-35deg);background:var(--accent);color:#141313;font:800 12px var(--mono);letter-spacing:.2em;padding:6px 46px;box-shadow:0 6px 18px rgba(0,0,0,.4);pointer-events:none}
+.demoD .lab-cap{display:block}
+.demoD .kit-stage,.demoD #stage{position:relative}
+/* ---------- LAB: pricing ---------- */
+details.lab-more{border:1px solid var(--line);border-radius:16px;margin:0 0 22px;background:var(--panel)}
+details.lab-more>summary{list-style:none;cursor:pointer;padding:16px 18px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+details.lab-more>summary::-webkit-details-marker{display:none}
+details.lab-more>summary::after{content:"+";font:400 24px/1 var(--sans);color:var(--accent)}
+details.lab-more[open]>summary::after{content:"–"}
+details.lab-more>.lab-in{padding:0 14px 14px}
+details.lab-more .ctable{margin-bottom:0}
+.lab-pricelink{display:none;border:1px solid rgba(251,64,1,.35);border-radius:16px;padding:20px;margin-top:22px;background:linear-gradient(180deg,rgba(251,64,1,.08),transparent)}
+.lab-pricelink b{display:block;font-size:19px;margin-bottom:6px}.lab-pricelink p{color:var(--soft);margin:0 0 14px;font-size:15px}
+.priceP .lab-pricelink{display:block}.priceP #pricing,.priceP .lab-ct{display:none}
+.pricingOnly .hero,.pricingOnly #how,.pricingOnly #styles,.pricingOnly #services,.pricingOnly #work,.pricingOnly #offer,.pricingOnly #contact,.pricingOnly .bstage,.pricingOnly #kit,.pricingOnly .kit-note,.pricingOnly .lab-pricelink{display:none!important}
+.pricingOnly #plans{padding-top:120px}
+/* ---------- LAB: switcher bar ---------- */
+.lab-bar{position:fixed;left:10px;right:10px;bottom:10px;z-index:500;background:#141313;border:1px solid var(--accent);border-radius:14px;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 12px var(--sans);box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.lab-bar span{color:var(--soft);margin-right:2px}
+.lab-bar a{color:var(--ink);border:1px solid #3a3838;border-radius:8px;padding:6px 9px;text-decoration:none}
+.lab-bar a.on{background:var(--accent);border-color:var(--accent);color:#141313}
+.lab-bar .sep{width:1px;height:20px;background:#3a3838;margin:0 4px}
+
+/* chapter number variants */
+.chGlow section.band .shead::before{font-size:clamp(72px,12vw,120px);-webkit-text-stroke:2px #ff5a1f;color:rgba(251,64,1,.08);text-shadow:0 0 18px rgba(251,64,1,.65),0 0 46px rgba(251,64,1,.4);margin-bottom:14px}
+.chCenter section.band .shead::before{text-align:center}
+.chCenter section.band .shead>.kick,.chCenter section.band .shead>.live-pill{display:table;margin-left:auto;margin-right:auto}
+.chCenter section.band .shead{margin-left:auto;margin-right:auto;text-align:center}
+.chCenter section.band .shead p{margin-left:auto;margin-right:auto}
+
+/* section-name chapter titles */
+.chWord section.band .shead::before{display:none}
+.chWord section.band .shead{margin-left:auto;margin-right:auto;text-align:center}
+.chWord section.band .shead p{margin-left:auto;margin-right:auto}
+.chWord section.band .shead>.live-pill{display:table;margin:0 auto 14px}
+.chWord section.band .shead>.kick{display:block;margin:0 auto 18px;font-family:'Barlow Condensed',var(--sans);font-weight:800;font-size:clamp(54px,14vw,104px);line-height:.92;letter-spacing:.02em;text-transform:uppercase;color:#fff6ef;text-shadow:0 0 6px rgba(255,255,255,.85),0 0 18px rgba(255,190,150,.75),0 0 38px rgba(251,64,1,.55),0 0 70px rgba(251,64,1,.3)}
+.chWord.fBlock section.band .shead>.kick{font-family:'Archivo Black',var(--sans);font-weight:400;font-size:clamp(40px,11vw,84px);letter-spacing:0}
+
+.lab-heads{display:flex;align-items:center;justify-content:center;gap:10px;margin:-26px auto 30px;padding:10px 14px;max-width:440px;border:1px dashed rgba(251,64,1,.45);border-radius:12px;font-size:14.5px;color:var(--soft);text-align:center;background:rgba(251,64,1,.05)}
+.lab-heads b{color:var(--ink)}
+.lab-dh{text-align:center;margin:56px 0 22px}
+.lab-dh small{display:block;font:700 11.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.lab-dh h3{font-size:clamp(24px,6vw,34px);margin:0}
+.lab-dh p{color:var(--soft);margin:8px auto 0;max-width:46ch;font-size:15px}
+.lab-see{display:block;text-align:center;margin-top:12px;font-weight:700;color:var(--accent);text-decoration:none;font-size:14.5px}
+
+.cmpOn #plans .lab-wrap,.cmpOn .kit-note{display:none!important}body:not(.cmpOn) #cmp{display:none}.pricingOnly #cmp{display:none!important}
+</style>
+<script>(function(){var c=(new URLSearchParams(location.search).get('ch')||'');document.documentElement.classList.add('chx');window.__ch=c;})();</script>
 </head>
-<body>
+<body class="demoD chWord priceP cmpOn">
 
 <header id="hdr">
   <div class="wrap">
@@ -926,7 +1017,7 @@ footer .fsoc svg{width:18px;height:18px}
     <div class="shead">
       <span class="kick">Plans</span>
       <h2>Studio Launch gets you online.<br>Signature gets you <span style="color:var(--accent)">booked.</span></h2>
-      <p>Premium isn't more decoration. It's a site that works like a salesperson: it prices jobs, books appointments, alerts you to leads and shows you the results. Tap through a few things a Signature site can do.</p>
+      <p>Premium isn't more decoration. It's a site that works like a salesperson: it prices jobs, books appointments, alerts you to leads and shows you the results.</p>
     </div>
 
     <div class="kit" id="kit">
@@ -986,7 +1077,254 @@ footer .fsoc svg{width:18px;height:18px}
         <radialGradient id="sgR"><stop offset="0" stop-color="#cfd8e3"/><stop offset=".55" stop-color="#5d6877"/><stop offset=".7" stop-color="#0a0c10"/><stop offset="1" stop-color="#000"/></radialGradient>
       </defs></svg>
     </div>
-    <p class="kit-note">Studio Launch gives you a polished site with a contact form, which is perfect for getting online. Signature builds are planned around how your business makes money, and can include tools like these.</p>
+    <!-- LAB: same business, two builds -->
+<style>
+.cmp{max-width:980px;margin:0 auto}
+.cmp-sw{display:flex;gap:6px;background:#1b1a1a;border:1px solid var(--line);border-radius:14px;padding:5px;max-width:440px;margin:0 auto 18px}
+.cmp-sw button{flex:1;border:0;border-radius:10px;padding:11px 8px;background:transparent;color:var(--soft);font:700 14px var(--sans);cursor:pointer;line-height:1.2}
+.cmp-sw button small{display:block;font:500 12px var(--body);opacity:.8;margin-top:2px}
+.cmp-sw button.on{background:var(--ink);color:#141313}
+.cmp-sw button.on[data-v=sig]{background:var(--accent);color:#141313}
+.cmp-grid{display:grid;grid-template-columns:330px 1fr;gap:34px;align-items:start}
+.cmp-phone{position:relative;width:310px;height:620px;margin:0 auto;border-radius:44px;background:#050505;padding:11px;box-shadow:0 0 0 2px #2c2b2b,0 30px 80px rgba(0,0,0,.6)}
+.cmp-phone::before{content:"";position:absolute;top:18px;left:50%;transform:translateX(-50%);width:90px;height:24px;border-radius:14px;background:#000;z-index:30}
+.cmp-scr{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+.cmp-v{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;opacity:0;visibility:hidden;transition:opacity .45s;scrollbar-width:none}
+.cmp-v::-webkit-scrollbar{display:none}
+.cmp-v.on{opacity:1;visibility:visible}
+.cmp-rib{position:absolute;top:22px;left:-40px;z-index:40;transform:rotate(-35deg);background:var(--accent);color:#141313;font:800 11px var(--mono);letter-spacing:.2em;padding:5px 46px;pointer-events:none}
+.cmp-hint{text-align:center;font-size:12.5px;color:var(--soft);margin-top:10px}
+/* --- studio build v2 --- */
+.st{font-family:Inter,system-ui,sans-serif;color:#141a22;background:#f6f7f9;font-size:13px}
+.st .s2n{display:flex;justify-content:space-between;align-items:center;padding:44px 16px 12px;background:#fff;border-bottom:1px solid #e6e9ee;position:sticky;top:0;z-index:4}
+.st .s2lg{display:flex;align-items:center;gap:8px;font:800 14px Inter,sans-serif;letter-spacing:-.01em}
+.st .s2lg i{width:26px;height:26px;border-radius:7px;background:#0f2742;display:grid;place-items:center;color:#ff7a1a;font-style:normal;font-weight:900;font-size:14px}
+.st .s2n a{background:#ff7a1a;color:#fff;border-radius:99px;padding:7px 12px;font-weight:700;font-size:12px;text-decoration:none}
+.st .s2h{background:linear-gradient(160deg,#0f2742,#173a5e);color:#fff;padding:20px 16px 22px}
+.st .s2img{position:relative;height:150px;border-radius:14px;overflow:hidden;background:url(lab-assets/after.jpg) 45% 60%/cover;margin-bottom:16px;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.st .s2img svg{position:absolute;left:4%;width:92%;bottom:8px}
+.st .s2img span{position:absolute;top:10px;left:10px;background:rgba(255,255,255,.92);color:#0f2742;font-weight:700;font-size:10.5px;border-radius:99px;padding:4px 9px}
+.st .s2k{font-weight:700;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#ffb07a}
+.st h1{font-size:25px;line-height:1.12;margin:6px 0 8px;font-weight:800;letter-spacing:-.02em}
+.st .s2h p{color:#c9d6e3;line-height:1.5;margin:0 0 14px}
+.st .s2b{display:flex;gap:8px}.st .s2b a{flex:1;text-align:center;border-radius:10px;padding:11px;font-weight:700;font-size:12.5px;text-decoration:none}
+.st .s2b .a1{background:#ff7a1a;color:#fff}.st .s2b .a2{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.25)}
+.st .s2t{display:flex;justify-content:space-around;background:#fff;padding:12px 8px;border-bottom:1px solid #e6e9ee;font-size:11px;font-weight:700;color:#0f2742}
+.st .s2t span{display:flex;align-items:center;gap:5px}.st .s2t span::before{content:"✓";color:#ff7a1a}
+.st .s2s{padding:18px 16px}
+.st h2{font-size:18px;margin:0 0 12px;letter-spacing:-.01em}
+.st .s2c{background:#fff;border:1px solid #e6e9ee;border-radius:12px;padding:12px;margin-bottom:9px;display:flex;align-items:center;gap:11px;box-shadow:0 2px 6px rgba(15,39,66,.05);opacity:0;transform:translateY(8px);transition:.5s}
+.st.go .s2c{opacity:1;transform:none}.st.go .s2c:nth-child(3){transition-delay:.1s}.st.go .s2c:nth-child(4){transition-delay:.2s}
+.st .s2c i{width:34px;height:34px;border-radius:9px;background:#fff1e6;display:grid;place-items:center;font-style:normal;font-size:16px;flex:none}
+.st .s2c div{flex:1}.st .s2c b{display:block;font-size:13px}.st .s2c small{color:#6b7480;font-size:11.5px}
+.st .s2c em{font-style:normal;font-weight:800;color:#0f2742}
+.st .s2g{background:#fff;border:1px solid #e6e9ee;border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center}
+.st .s2g i{width:34px;height:34px;border-radius:50%;background:conic-gradient(#4285f4 0 25%,#34a853 0 50%,#fbbc05 0 75%,#ea4335 0);flex:none;position:relative}
+.st .s2g i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:#fff}
+.st .s2g b{display:block}.st .s2g small{color:#6b7480}
+.st .s2f input,.st .s2f textarea{width:100%;box-sizing:border-box;border:1px solid #d6dbe2;border-radius:10px;padding:10px;margin-bottom:8px;font:13px Inter,sans-serif;background:#fff}
+.st .s2f textarea{height:58px}
+.st .s2send{width:100%;background:#0f2742;color:#fff;border:0;border-radius:10px;padding:12px;font-weight:700;cursor:pointer}
+.st .s2ok{display:none;color:#1a7f37;font-weight:700;margin-top:8px}
+.st .s2ft{padding:16px 16px 70px;color:#8a919b;font-size:11px;text-align:center}
+#cmp .s2call{display:none;position:absolute;right:14px;bottom:14px;z-index:20;background:#ff7a1a;color:#fff;border-radius:99px;padding:11px 15px;font:700 12.5px Inter,sans-serif;text-decoration:none;box-shadow:0 8px 20px rgba(255,122,26,.45)}
+#cmp:not(.sigOn) .s2call{display:block}
+/* --- signature build --- */
+.sg{font-family:Inter,system-ui,sans-serif;color:#eaf6ff;background:#04080d;font-size:13px}
+.sg nav{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:44px 16px 10px}
+.sg .xlg{display:flex;align-items:center;gap:7px;font:800 13px 'Barlow Condensed',var(--sans);letter-spacing:.18em}
+.sg .xlg i{width:22px;height:22px;border-radius:6px;background:conic-gradient(from 200deg,#38d4ff,#0b3d5c,#38d4ff);box-shadow:0 0 12px #38d4ff}
+.sg nav span{border:1px solid rgba(56,212,255,.6);color:#bff1ff;border-radius:99px;padding:5px 11px;font-weight:700;font-size:11.5px;background:rgba(56,212,255,.08)}
+.sg .xhero{position:relative;height:430px;overflow:hidden;background:radial-gradient(80% 60% at 50% 70%,#0d3550,#04080d 70%)}
+.sg .xhero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,8,13,.2),rgba(4,8,13,0) 40%,#04080d 98%)}
+.sg .xcar{position:absolute;left:-6%;width:112%;bottom:92px;animation:sgDrift 9s ease-in-out infinite alternate}
+@keyframes sgDrift{from{transform:translateX(-8px) scale(1)}to{transform:translateX(8px) scale(1.04)}}
+.sg .xsweep{animation:sgSweep 3.2s ease-in-out infinite}
+@keyframes sgSweep{0%{transform:translateX(-500px)}60%,100%{transform:translateX(900px)}}
+.sg .xdrop{position:absolute;width:3px;height:3px;border-radius:50%;background:#bff1ff;box-shadow:0 0 6px #38d4ff;opacity:0;animation:sgDrop 2.6s linear infinite}
+@keyframes sgDrop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(60px)}}
+.sg .xht{position:absolute;left:16px;right:16px;top:96px;z-index:3}
+.sg .xkk{font:700 10px var(--mono);letter-spacing:.22em;color:#38d4ff;text-transform:uppercase}
+.sg h1{font:800 46px/.9 'Barlow Condensed',var(--sans);text-transform:uppercase;margin:8px 0 0;letter-spacing:.01em}
+.sg h1 em{font-style:normal;background:linear-gradient(90deg,#38d4ff,#e8fbff,#38d4ff);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200%;animation:sgShine 3s linear infinite}
+@keyframes sgShine{to{background-position:-200% 0}}
+.sg h1 span{display:block;opacity:0;transform:translateY(14px);transition:.6s cubic-bezier(.2,.8,.2,1)}
+.sg.go h1 span{opacity:1;transform:none}.sg.go h1 span:nth-child(2){transition-delay:.15s}.sg.go h1 span:nth-child(3){transition-delay:.3s}
+.sg .xhcta{position:absolute;left:16px;right:16px;bottom:22px;z-index:3;display:flex;gap:8px}
+.sg .xhcta a{flex:1;text-align:center;border-radius:12px;padding:12px 6px;font-weight:800;font-size:12.5px;text-decoration:none}
+.sg .xc1{background:linear-gradient(90deg,#38d4ff,#7fe3ff);color:#03131d;box-shadow:0 8px 24px rgba(56,212,255,.35)}
+.sg .xc2{border:1px solid rgba(255,255,255,.25);color:#eaf6ff;background:rgba(255,255,255,.05)}
+.sg .xsec{padding:22px 16px}
+.sg h2{font:800 26px/.95 'Barlow Condensed',var(--sans);text-transform:uppercase;margin:6px 0 12px}
+.sg .xq{border:1px solid rgba(56,212,255,.25);border-radius:16px;padding:14px;background:linear-gradient(180deg,rgba(56,212,255,.08),rgba(56,212,255,.02))}
+.sg .xlbl{font:700 9.5px var(--mono);letter-spacing:.18em;color:#7fbcd6;text-transform:uppercase;margin:10px 0 6px}
+.sg .xseg{display:flex;gap:5px}.sg .xseg button{flex:1;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:#eaf6ff;border-radius:9px;padding:9px 2px;font-weight:700;font-size:11.5px;cursor:pointer}
+.sg .xseg button.on{background:linear-gradient(90deg,#38d4ff,#7fe3ff);color:#03131d;border-color:transparent}
+.sg .xtot{display:flex;justify-content:space-between;align-items:center;margin:14px 0 10px}.sg .xtot b{font:800 38px 'Barlow Condensed',var(--sans);color:#fff}
+.sg .xreq{width:100%;border:0;border-radius:12px;padding:12px;font-weight:800;background:linear-gradient(90deg,#38d4ff,#7fe3ff);color:#03131d;cursor:pointer}
+.sg .xba{position:relative;height:150px;border-radius:14px;overflow:hidden;touch-action:none;cursor:ew-resize}
+.sg .xba svg{position:absolute;inset:0;width:100%;height:100%}
+.sg .xba .xbf{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.sg .xba .xhd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;box-shadow:0 0 10px #38d4ff}
+.sg .xba .xhd::after{content:"‹ ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#03131d;border-radius:99px;padding:3px 8px;font-weight:800;font-size:12px}
+.sg .xba em{position:absolute;bottom:8px;font:700 9px var(--mono);letter-spacing:.15em;background:rgba(0,0,0,.6);padding:3px 6px;border-radius:5px;font-style:normal;z-index:2}
+.sg .xsteps{display:grid;gap:8px}.sg .xsteps div{display:flex;gap:10px;align-items:center;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.sg .xsteps b{font:800 22px 'Barlow Condensed',var(--sans);color:#38d4ff;width:22px}
+.sg footer{padding:20px 16px 80px;color:#5f7a8a;font-size:11px;text-align:center}
+#cmp.sigOn .xsticky{display:flex;opacity:0;transform:translateY(20px);pointer-events:none;transition:.35s}#cmp.sigOn.past .xsticky{opacity:1;transform:none;pointer-events:auto}
+#cmp .xsticky{display:none;font-family:Inter,sans-serif;position:absolute;left:10px;right:10px;bottom:10px;z-index:20;gap:8px;padding:8px;border-radius:16px;background:rgba(4,8,13,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(56,212,255,.25)}
+#cmp .xsticky a{flex:1;text-align:center;border-radius:10px;padding:10px;font-weight:800;font-size:12px;text-decoration:none}
+.sg-ping{opacity:0;position:absolute;top:48px;left:10px;right:10px;z-index:45;display:flex;gap:9px;align-items:center;padding:10px 12px;border-radius:16px;background:rgba(245,247,250,.96);color:#111;font:12px Inter,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:translateY(-160%);transition:transform .5s,opacity .3s cubic-bezier(.2,.8,.2,1)}
+.sg-ping.show{transform:none;opacity:1}.sg-ping i{width:30px;height:30px;border-radius:8px;flex:none;background:conic-gradient(from 200deg,#38d4ff,#0b3d5c,#38d4ff)}
+.sg-ping small{display:block;color:#666;font-size:10.5px}
+
+.sg .sgh{height:540px;background:#04080d}
+.sg .sgh::after{background:linear-gradient(180deg,rgba(4,8,13,.55),rgba(4,8,13,0) 38%,rgba(4,8,13,0) 62%,#04080d 99%)}
+.sg .sgh-img{position:absolute;left:0;right:0;bottom:0;top:120px;background:url(lab-assets/hero.jpg) 50% 40%/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%);animation:sgKB 14s ease-in-out infinite alternate}
+@keyframes sgKB{from{transform:scale(1.02)}to{transform:scale(1.14) translateY(-10px)}}
+.sg .sgh-sweep{position:absolute;inset:0;z-index:1;background:linear-gradient(105deg,transparent 40%,rgba(190,240,255,.22) 50%,transparent 60%);background-size:250% 100%;animation:sgSw 4.5s ease-in-out infinite;mix-blend-mode:screen}
+@keyframes sgSw{0%{background-position:150% 0}55%,100%{background-position:-60% 0}}
+.sg .sgh-mist{position:absolute;left:-20%;right:-20%;bottom:60px;height:160px;z-index:1;background:radial-gradient(50% 50% at 50% 50%,rgba(140,210,240,.18),transparent 70%);filter:blur(10px);animation:sgMist 8s ease-in-out infinite alternate}
+@keyframes sgMist{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.sg .sgh .xht{top:88px}.sg .sgh h1{font-size:40px}
+.sg .sgt{display:flex;justify-content:space-around;padding:12px 6px;border-top:1px solid rgba(56,212,255,.15);border-bottom:1px solid rgba(56,212,255,.15);font:700 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#bff1ff}
+.sg .sgt span::before{content:"◆ ";color:#38d4ff}
+.sg .sgba{height:auto;aspect-ratio:16/9}
+.sg .sgba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.sg .sgnote{text-align:center;font-size:11px;color:#7fbcd6;margin-top:8px}
+.sg .sgg{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:0 16px}
+.sg .sgg::-webkit-scrollbar{display:none}
+.sg .sgg div{flex:0 0 72%;height:170px;border-radius:14px;background-size:cover;scroll-snap-align:start;border:1px solid rgba(56,212,255,.2)}
+/* captions */
+.cmp-cap h3{font-size:22px;margin:0 0 4px}.cmp-cap .xpr{color:var(--accent);font-weight:800;margin-bottom:14px}
+.cmp-cap ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.cmp-cap li{display:flex;gap:10px;font-size:15px;line-height:1.45;color:var(--soft)}.cmp-cap li b{color:var(--ink)}
+.cmp-cap li::before{content:"✓";color:var(--accent);font-weight:800}
+.cmp-cap .xfeel{border-left:3px solid var(--accent);padding:8px 12px;background:rgba(251,64,1,.06);border-radius:0 10px 10px 0;font-size:15px;color:var(--ink)}
+.cmp-cap [data-c]{display:none}.cmp-cap [data-c].on{display:block}
+@media(max-width:820px){.cmp-grid{grid-template-columns:1fr;gap:22px}}
+</style>
+<div class="cmp" id="cmp">
+  <div class="cmp-sw" role="tablist">
+    <button class="on" data-v="st" role="tab">Studio Launch<small>$500</small></button>
+    <button data-v="sig" role="tab">Signature<small>from $1,500</small></button>
+  </div>
+  <div class="cmp-grid">
+    <div>
+      <div class="cmp-phone"><div class="cmp-scr">
+        <div class="cmp-rib">DEMO</div>
+        <!-- STUDIO -->
+        <div class="cmp-v st on" data-v="st" id="cmpSt">
+          <div class="s2n"><span class="s2lg"><i>A</i>APEX Detail Co.</span><a href="#cmp">Get a quote</a></div>
+          <div class="s2h">
+            <div class="s2img"><span>Interior · Exterior · Ceramic</span></div>
+            <div class="s2k">Mobile car detailing</div>
+            <h1>Showroom shine, right in your driveway.</h1>
+            <p>Interior and exterior detailing for cars, SUVs and trucks. We come to you.</p>
+            <div class="s2b"><a class="a1" href="#cmp">Call now</a><a class="a2" href="#cmp">Request a quote</a></div>
+          </div>
+          <div class="s2t"><span>Fully insured</span><span>We come to you</span><span>Same-week</span></div>
+          <div class="s2s"><h2>Packages</h2>
+            <div class="s2c"><i>🧽</i><div><b>Express detail</b><small>Wash, wax, interior vacuum</small></div><em>$149</em></div>
+            <div class="s2c"><i>✨</i><div><b>Signature detail</b><small>Full inside-and-out reset</small></div><em>$299</em></div>
+            <div class="s2c"><i>🛡️</i><div><b>Ceramic coating</b><small>Years of protection and gloss</small></div><em>$899</em></div>
+          </div>
+          <div class="s2s" style="padding-top:0"><div class="s2g"><i></i><div><b>Find us on Google</b><small>Hours, directions and reviews in one tap</small></div></div></div>
+          <div class="s2s s2f"><h2>Request a quote</h2>
+            <input placeholder="Name"><input placeholder="Phone"><textarea placeholder="Your vehicle and what it needs"></textarea>
+            <button class="s2send" type="button" id="cmpSend">Send request</button><div class="s2ok" id="cmpOk">✓ Got it. We'll reach out the same day.</div>
+          </div>
+          <div class="s2ft">© APEX Detail Co. · Mobile detailing</div>
+        </div>
+        <!-- SIGNATURE -->
+        <div class="cmp-v sg" data-v="sig" id="cmpSig">
+          <nav><span class="xlg"><i></i>APEX</span><span>Book</span></nav>
+          <div class="xhero sgh">
+            <div class="sgh-img"></div><div class="sgh-sweep"></div><div class="sgh-mist"></div>
+            <div class="xht"><div class="xkk">Mobile detailing · we come to you</div><h1><span>Shine that</span><span><em>turns heads.</em></span><span>Every time.</span></h1></div>
+            <div class="xhcta"><a class="xc1" href="#cmpQ">Get my price</a><a class="xc2" href="#cmpBAs">See results</a></div>
+          </div>
+          <div class="sgt"><span>Insured</span><span>We come to you</span><span>Same-week</span></div>
+          <div class="xsec" id="cmpQ"><div class="xkk">Instant quote</div><h2>Your price in 10 seconds</h2>
+            <div class="xq">
+              <div class="xlbl">Vehicle</div><div class="xseg" data-g="v"><button class="on" data-x="0">Sedan</button><button data-x="40">SUV</button><button data-x="70">Truck</button></div>
+              <div class="xlbl">Package</div><div class="xseg" data-g="p"><button data-x="149">Express</button><button class="on" data-x="299">Signature</button><button data-x="899">Ceramic</button></div>
+              <div class="xtot"><span style="color:#7fbcd6">Your price</span><b id="cmpPrice">$299</b></div>
+              <button class="xreq" type="button" id="cmpReq">Request this price →</button>
+            </div>
+          </div>
+          <div class="xsec" id="cmpBAs"><div class="xkk">Real results</div><h2>Same SUV. One visit.</h2>
+            <div class="xba sgba" id="cmpBA">
+              <img src="lab-assets/after.jpg" alt="SUV after detailing" draggable="false">
+              <div class="xbf"><img src="lab-assets/before.jpg" alt="SUV before detailing" draggable="false"></div>
+              <em style="left:8px">BEFORE</em><em style="right:8px">AFTER</em><div class="xhd" id="cmpH"></div>
+            </div>
+            <div class="sgnote">Drag the handle ‹ ›</div>
+          </div>
+          <div class="xsec" style="padding-top:4px"><div class="xkk">Recent work</div><h2>Finished, not just washed.</h2>
+            <div class="sgg"><div style="background-image:url(lab-assets/hero.jpg);background-position:50% 62%"></div><div style="background-image:url(lab-assets/after.jpg);background-position:30% 50%"></div><div style="background-image:url(lab-assets/after.jpg);background-position:85% 70%;background-size:260%"></div></div>
+          </div>
+          <div class="xsec"><div class="xkk">How it works</div><h2>Three taps. Done.</h2>
+            <div class="xsteps"><div><b>1</b>Price your detail online</div><div><b>2</b>We confirm in minutes</div><div><b>3</b>We show up and make it shine</div></div>
+          </div>
+          <footer>APEX Detail Co. · Mobile detailing</footer>
+        </div>
+        <div class="xsticky"><a class="xc2" href="#cmp" style="border:1px solid rgba(255,255,255,.25);color:#eaf6ff">Call</a><a class="xc1" href="#cmpQ" style="background:linear-gradient(90deg,#38d4ff,#7fe3ff);color:#03131d">Get my price</a></div>
+        <a class="s2call" href="#cmp">📞 Call</a>
+        <div class="sg-ping" id="cmpPing"><i></i><div><b>New quote request</b><small id="cmpPingT">SUV · Signature · $339 · just now</small></div></div>
+      </div></div>
+      <div class="cmp-hint">Scroll and tap inside the phone. Switch builds above.</div>
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="cmpCar" d="M40 205 C60 170 120 160 190 150 L300 95 C340 76 430 70 500 78 C560 86 610 112 650 140 C720 146 770 160 790 185 C800 200 798 220 790 228 L60 232 C45 230 36 220 40 205Z"/></defs></svg>
+    </div>
+    <div class="cmp-cap">
+      <div data-c="st" class="on">
+        <h3>Studio Launch</h3><div class="xpr">$500 · live in about 7 days</div>
+        <ul>
+          <li><span><b>Sharp and professional.</b> A proven layout made yours with your logo, fonts and colors.</span></li>
+          <li><span><b>Easy to reach you.</b> One-tap calling and a quote request form on every page.</span></li>
+          <li><span><b>Found on Google.</b> We set up your Google Business Profile so locals can find you.</span></li>
+          <li><span><b>Up to 4 pages,</b> fast on every phone, live in about a week.</span></li>
+        </ul>
+        <div class="xfeel">Your customer thinks: “These guys look professional. I'll call them.”</div>
+      </div>
+      <div data-c="sig">
+        <h3>Signature</h3><div class="xpr">from $1,500 · live in about 3–4 weeks</div>
+        <ul>
+          <li><span><b>Looks like a big brand.</b> Designed from scratch around your business, with a moving video hero.</span></li>
+          <li><span><b>Customers get their price on the spot</b> and request the job without calling.</span></li>
+          <li><span><b>Your phone pings the second they do.</b> Watch the top of the screen when you request a price.</span></li>
+          <li><span><b>Your best work sells for you</b> with before-and-after photos they can drag.</span></li>
+        </ul>
+        <div class="xfeel">Your customer thinks: “These guys are the real deal. Let me book.”</div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+ var c=document.getElementById('cmp');if(!c)return;
+ var sig=document.getElementById('cmpSig');sig.addEventListener('scroll',function(){c.classList.toggle('past',sig.scrollTop>380)});
+ c.querySelectorAll('.cmp-sw button').forEach(function(b){b.onclick=function(){
+  c.querySelectorAll('.cmp-sw button').forEach(function(x){x.classList.toggle('on',x===b)});
+  c.querySelectorAll('.cmp-v').forEach(function(v){v.classList.toggle('on',v.dataset.v===b.dataset.v)});
+  c.querySelectorAll('.cmp-cap [data-c]').forEach(function(v){v.classList.toggle('on',v.dataset.c===b.dataset.v)});
+  c.classList.toggle('sigOn',b.dataset.v==='sig');sig.classList.remove('go');document.getElementById('cmpSt').classList.add('go');c.classList.remove('past');if(b.dataset.v==='sig'){sig.scrollTop=0;setTimeout(function(){sig.classList.add('go')},120)}
+ }});
+ c.querySelectorAll('a[href^="#cmp"]').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();var t=document.getElementById(a.getAttribute('href').slice(1));if(t&&t!==c)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+ document.getElementById('cmpSend').onclick=function(){document.getElementById('cmpOk').style.display='block'};var stv=document.getElementById('cmpSt');if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)stv.classList.add('go')}).observe(c)}else stv.classList.add('go');
+ var names={0:'Sedan',40:'SUV',70:'Truck'},pk={149:'Express',299:'Signature',899:'Ceramic'};
+ function val(g){return +c.querySelector('.xseg[data-g='+g+'] .on').dataset.x}
+ function calc(){document.getElementById('cmpPrice').textContent='$'+(val('v')+val('p'))}
+ c.querySelectorAll('.sg .xseg button').forEach(function(b){b.onclick=function(){b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});calc()}});
+ var ping=document.getElementById('cmpPing');
+ document.getElementById('cmpReq').onclick=function(){var r=this;document.getElementById('cmpPingT').textContent=names[val('v')]+' · '+pk[val('p')]+' · $'+(val('v')+val('p'))+' · just now';r.textContent='✓ Sent. APEX will confirm in minutes';ping.classList.add('show');setTimeout(function(){ping.classList.remove('show');r.textContent='Request this price →'},3200)};
+ var ba=document.getElementById('cmpBA'),bf=ba.querySelector('.xbf'),h=document.getElementById('cmpH');
+ function mv(x){var r=ba.getBoundingClientRect(),p=Math.max(0,Math.min(1,(x-r.left)/r.width));bf.style.clipPath='inset(0 '+((1-p)*100)+'% 0 0)';h.style.left=(p*100)+'%'}
+ var d=false;ba.addEventListener('pointerdown',function(e){d=true;mv(e.clientX)});addEventListener('pointermove',function(e){if(d)mv(e.clientX)});addEventListener('pointerup',function(){d=false});
+})();
+</script>
+
+<p class="kit-note">Studio Launch gives you a polished site with a contact form, which is perfect for getting online. Signature builds are planned around how your business makes money, and can include tools like these.</p>
 
     <div class="ctable" role="table" aria-label="Plan comparison">
       <div class="cr2 ch" role="row"><span role="columnheader"></span><span role="columnheader">Studio Launch</span><span role="columnheader" class="hi">Signature Custom</span></div>
@@ -1592,6 +1930,71 @@ tabs.forEach(t=>t.addEventListener('click',()=>show(t.dataset.style)));
     addEventListener('scroll',function f(){if(scrollY>innerHeight*1.2){removeEventListener('scroll',f);arm()}},{passive:true});
     document.addEventListener('mouseout',function(e){if(!e.relatedTarget&&e.clientY<8)arm()});
   },12000);
+})();
+</script>
+
+<script id="lab-js">
+(function(){
+var q=new URLSearchParams(location.search);var demo=(q.get('demo')||'D').toUpperCase();var pr=q.get('pricing')||'collapse';
+var only=document.body.classList.contains('pricingOnly');var chv=q.get('ch')||'word';if((q.get('cmp')||'1')==='1')document.body.classList.add('cmpOn');var fnt=q.get('font')||'cond';if(chv==='word'){document.body.classList.add('chWord');if(fnt==='block')document.body.classList.add('fBlock');var short={'Monthly plans & add-ons':'Monthly care','Selected work':'The work','Launch offer · 10 previews a month':'The offer'};document.querySelectorAll('section.band .shead>.kick').forEach(function(k){var t=k.textContent.trim();if(short[t])k.textContent=short[t]})}if(chv.indexOf('glow')>-1)document.body.classList.add('chGlow');if(chv.indexOf('center')>-1)document.body.classList.add('chCenter');
+document.body.classList.add('demo'+demo); if(pr==='page')document.body.classList.add('priceP');
+var names={classic:'hartwellandco.com',sporty:'apexathletics.com',tech:'neuralsystems.ai',luxe:'maisonnoir.com',industrial:'ironworksco.com',playful:'poppysnacks.com',shop:'northlane.shop'};
+function chrome(url){return '<div class="lab-chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">'+url+'</span><span class="tag">Demo</span></div>'}
+/* styles stage */
+var st=document.getElementById('stage');
+if(st){
+ var w=document.createElement('div');w.className='lab-wrap lab-stage';w.setAttribute('data-label','Demo stage · example client sites, not Workhorse');
+ st.parentNode.insertBefore(w,st);
+ var cap=document.createElement('p');cap.className='lab-cap';cap.innerHTML='<b>Example client site.</b> Tap the styles to see the same site in different looks. These are demos, not real businesses.';
+ w.appendChild(cap);
+ var ch=document.createElement('div');ch.innerHTML=chrome(names.classic);w.appendChild(ch.firstChild);
+ w.appendChild(st);
+ var rb=document.createElement('div');rb.className='lab-ribbon';rb.textContent='DEMO';st.appendChild(rb);
+ document.querySelectorAll('.sw-tab').forEach(function(t){t.addEventListener('click',function(){var u=w.querySelector('.lab-chrome .url');if(u)u.textContent=names[t.dataset.style]||'example-client.com'})});
+ gate(w,'Example client sites','See one layout in 7 different styles.','Open the style demo','You are viewing demo sites, not Workhorse');
+}
+/* signature kit */
+var kit=document.getElementById('kit');
+if(kit){
+ var stage=kit.querySelector('.kit-stage');
+ var cap2=document.createElement('p');cap2.className='lab-cap';cap2.innerHTML='<b>Live demo of a client site: APEX Detail Co.</b> (an example auto detailer). Try it. Nothing is booked or sent.';
+ var w2=document.createElement('div');w2.className='lab-wrap lab-stage';w2.setAttribute('data-label','Demo stage · APEX Detail Co. is an example client');
+ kit.parentNode.insertBefore(w2,kit);w2.appendChild(cap2);
+ var c2=document.createElement('div');c2.innerHTML=chrome('apexdetail.co');
+ stage.parentNode.insertBefore(c2.firstChild,stage);
+ /* keep chrome glued to stage: wrap stage + chrome */
+ var col=document.createElement('div');var chromeEl=stage.previousSibling;stage.parentNode.insertBefore(col,chromeEl);col.appendChild(chromeEl);col.appendChild(stage);
+ w2.appendChild(kit);
+ var rb2=document.createElement('div');rb2.className='lab-ribbon';rb2.textContent='DEMO';stage.appendChild(rb2);
+ gate(w2,'Signature tools demo','Try a quote calculator, booking, lead alerts and more on an example client site.','Open the demo','Demo: APEX Detail Co. is an example client');
+}
+function gate(w,t,p,b,bar){
+ var g=document.createElement('div');g.className='lab-gate';g.innerHTML='<div class="in"><small>Interactive demo</small><h4>'+t+'</h4><p>'+p+'</p><button type="button">'+b+' →</button></div>';
+ var ex=document.createElement('div');ex.className='lab-exit';ex.innerHTML='<span>'+bar+'</span><button type="button">Exit demo ×</button>';
+ w.appendChild(g);w.appendChild(ex);
+ g.querySelector('button').onclick=function(){w.classList.add('fs');document.documentElement.style.overflow='hidden'};
+ ex.querySelector('button').onclick=function(){w.classList.remove('fs');document.documentElement.style.overflow='';w.scrollIntoView({block:'start'})};
+}
+/* pricing: collapse */
+var ct=document.querySelector('.ctable');
+if(ct&&!only){var d=document.createElement('details');d.className='lab-more lab-ct';d.innerHTML='<summary>Compare Studio Launch vs Signature</summary><div class="lab-in"></div>';ct.parentNode.insertBefore(d,ct);d.querySelector('.lab-in').appendChild(ct)}
+var ad=document.querySelector('.addons');
+if(ad&&!only){var head=ad.previousElementSibling;var d2=document.createElement('details');d2.className='lab-more';d2.innerHTML='<summary>See all add-ons ('+ad.children.length+')</summary><div class="lab-in"></div>';ad.parentNode.insertBefore(d2,ad);d2.querySelector('.lab-in').appendChild(ad);if(head&&head.classList.contains('pr-h'))head.style.display='none'}
+/* pricing: own page link */
+var plans=document.getElementById('prices');
+if(plans){var L=document.createElement('div');L.className='lab-pricelink';L.innerHTML='<b>Keep it running from $49/mo</b><p>Monthly care plans, every add-on and a side-by-side plan comparison, all on one page.</p><a class="btn btn-ghost" href="/pricing">See full pricing →</a>';plans.parentNode.insertBefore(L,plans.nextSibling)}
+
+/* order: pricing first, demo after */
+if(!only&&(q.get('order')||'price')==='price'){
+ var P=document.getElementById('prices'),K=document.querySelector('#plans .lab-wrap')||document.getElementById('kit'),H=document.querySelector('#plans .shead');
+ if(P&&K&&H){
+  K.parentNode.insertBefore(P,K);
+  var pl=document.querySelector('.lab-pricelink'); if(pl)K.parentNode.insertBefore(pl,K);
+  var n=document.createElement('div');n.className='lab-heads';n.innerHTML='<span>👇</span><span>Try the <b>live demo</b> below to see Studio and Signature side by side.</span>';H.parentNode.insertBefore(n,H.nextSibling);
+  var dh=document.createElement('div');dh.className='lab-dh';dh.id='sig-demo';dh.innerHTML=document.body.classList.contains('cmpOn')?'<small>Live demo</small><h3>Same business. Two builds.</h3><p>Here is one example client, APEX Detail Co., built as a Studio Launch site and as a Signature site. Flip between them.</p>':'<small>Live demo</small><h3>What Signature adds</h3><p>Tap through the tools on an example client site. This is what turns visitors into booked jobs.</p>';K.parentNode.insertBefore(dh,K);
+  var sc=P.querySelector('.plan.pro');if(sc){var a=document.createElement('a');a.className='lab-see';a.href='#sig-demo';a.textContent='See what Signature can do ↓';sc.appendChild(a)}
+ }
+}
 })();
 </script>
 </body>
